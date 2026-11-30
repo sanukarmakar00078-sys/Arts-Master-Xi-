@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f47721">
+<title>GuRuKuL - Class 11</title>
+<style>
+:root{
+  --orange:#f47721;
+  --orange-dark:#df6414;
+  --orange-soft:#fff1e6;
+  --bg:#fafafa;
+  --white:#ffffff;
+  --ink:#222222;
+  --muted:#6e6e73;
+  --border:#ffd1b0;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans Bengali","Segoe UI",Roboto,sans-serif;
+  padding-bottom:98px;
+  overscroll-behavior-y:none;
+}
+/* Hide the visible scrollbar indicator while preserving touch scrolling */
+html, body, *{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar{width:0;height:0;display:none}
+header{
+  background:linear-gradient(135deg,#f7822e 0%,#f47721 60%,#e36310 100%);
+  color:var(--white);
+  padding:20px 16px 24px;
+  border-radius:0 0 28px 28px;
+  box-shadow:0 8px 22px rgba(244,119,33,0.24);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.header-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.class-badge{font-size:20px;font-weight:800;letter-spacing:0.3px;user-select:none;cursor:pointer}
+.header-actions{display:flex;align-items:center;gap:8px}
+.app-tag{font-size:11px;background:rgba(255,255,255,0.22);padding:4px 10px;border-radius:20px;font-weight:700}
+.share-icon-btn{
+  width:36px;height:36px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,0.45);background:rgba(255,255,255,0.2);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.search-box{position:relative;max-width:540px;margin:0 auto}
+.settings-modal-title{font-size:18px;font-weight:800;margin:0}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.setting-row:last-child{border-bottom:0}
+.setting-copy{min-width:0}
+.setting-copy b{display:block;font-size:14px}
+.setting-copy small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.setting-switch{width:46px;height:26px;accent-color:var(--orange)}
+#appSoundVolume{width:100%;accent-color:var(--orange);margin-top:10px}
+.search-box input{
+  width:100%;border:none;background:var(--white);color:var(--ink);
+  padding:12px 38px 12px 42px;border-radius:25px;font-size:15px;font-family:inherit;
+  box-shadow:0 4px 12px rgba(0,0,0,0.09);outline:none;
+}
+.search-box input::placeholder{color:#999}
+.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--orange);pointer-events:none}
+.clear-search{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  border:none;background:#eee;color:#555;width:22px;height:22px;border-radius:50%;
+  font-size:12px;display:none;align-items:center;justify-content:center;cursor:pointer;
+}
+.sync-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;
+  background:#fff4eb;color:#8d3e0a;border:1px solid var(--border);margin-bottom:10px;
+}
+
+/* Live Broadcast Notification Banner for Students */
+.notif-banner{
+  max-width:850px;
+  margin:12px auto 0;
+  padding:0 14px;
+}
+.notif-card{
+  background:linear-gradient(135deg,#fff4eb 0%,#ffe7d4 100%);
+  border:1.5px solid var(--orange);
+  border-radius:16px;
+  padding:12px 14px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  box-shadow:0 6px 18px rgba(244,119,33,0.14);
+}
+.notif-badge{
+  background:var(--orange);
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  padding:2px 8px;
+  border-radius:999px;
+  display:inline-block;
+  margin-bottom:4px;
+}
+
+main{max-width:850px;margin:14px auto;padding:0 14px}
+.panel{
+  background:var(--white);border:1.5px solid var(--border);border-radius:22px;
+  padding:18px;margin-bottom:14px;box-shadow:0 4px 16px rgba(244,119,33,0.06);
+}
+h2{font-size:18px;margin:0 0 6px;color:#a9470b}
+.muted{font-size:13.5px;color:var(--muted);margin:0}
+.hidden{display:none !important}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.primary{border:0;background:var(--orange);color:var(--white);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px}
+.back-btn{border:1.5px solid var(--border);background:var(--orange-soft);color:#8d3e0a;padding:7px 14px;border-radius:12px;font-weight:750;font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(2, 1fr);gap:12px;margin-top:14px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3, 1fr)}}
+.card{border:1.5px solid var(--border);background:var(--white);border-radius:18px;padding:16px 12px;text-align:left;color:#74330b;font-weight:750}
+.card:hover,.card:active{border-color:var(--orange);background:var(--orange-soft)}
+.card .emoji{display:block;font-size:28px;margin-bottom:8px}
+.card small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:3px}
+.topic{
+  width:100%;border:1.5px solid var(--border);background:#fff8f2;border-radius:14px;
+  padding:14px;margin:9px 0;text-align:left;color:#8d3e0a;font-weight:700;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.option{display:block;width:100%;border:1.5px solid #f1d6c5;background:#fff8f2;padding:13px;border-radius:13px;margin:9px 0;text-align:left;color:var(--ink)}
+.option:disabled{opacity:1}
+.correct{background:#e8f7ed;border-color:#25964b;color:#145c2c;font-weight:700}
+.wrong{background:#ffe9e9;border-color:#d33;color:#991b1b}
+.feedback{background:var(--orange-soft);border:1px solid #ffc79f;padding:13px;border-radius:12px;margin:12px 0;font-size:14px;line-height:1.55}
+.progress{height:8px;background:#f4e7df;border-radius:10px;overflow:hidden;margin:12px 0}
+.bar{height:100%;background:var(--orange);width:0;transition:width 0.3s}
+.notes-pill-list{display:flex;flex-direction:column;gap:13px;margin-top:14px}
+.note-pill{
+  width:100%;border:2px solid var(--border);background:linear-gradient(180deg,#ffffff 0%,#fff6ef 100%);
+  border-radius:999px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;
+  color:#74330b;font-weight:800;font-size:16px;
+}
+.note-card{border:1.5px solid var(--border);background:#fffaf6;border-radius:16px;padding:15px;margin:10px 0}
+.note-card h3{margin:0 0 6px;font-size:16px;color:#b84b09}
+.note-card p{margin:0;font-size:14.5px;line-height:1.65;color:#333;white-space:pre-line}
+.stat-box{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#fff8f2;border:1.5px solid var(--border);border-radius:16px;padding:14px 8px;margin:12px 0;text-align:center}
+.stat-num{font-size:20px;font-weight:800;color:var(--orange)}
+.history-item{border:1.5px solid #f5dccb;background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* Extra-plush iOS Liquid Jelly Glass bottom dock — warm orange crystal */
+.bottom-dock-wrap{position:fixed;bottom:12px;left:12px;right:12px;max-width:640px;margin:0 auto;z-index:30;filter:drop-shadow(0 15px 23px rgba(213,91,15,.22))}
+.liquid-dock{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:7px;
+  border-radius:34px;
+  background:linear-gradient(145deg,rgba(255,255,255,.78) 0%,rgba(255,229,207,.68) 34%,rgba(255,159,88,.36) 72%,rgba(255,255,255,.70) 100%);
+  -webkit-backdrop-filter:blur(34px) saturate(235%);backdrop-filter:blur(34px) saturate(235%);
+  border:1.5px solid rgba(255,255,255,.96);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.98),inset 0 -3px 8px rgba(230,104,27,.17),inset 2px 0 5px rgba(255,255,255,.5),0 10px 28px rgba(222,94,17,.19);
+  touch-action:none;user-select:none;overflow:hidden;
+}
+.liquid-dock:before{content:"";position:absolute;inset:1px 8% auto;height:55%;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.28) 48%,rgba(255,255,255,0));filter:blur(1px)}
+.liquid-dock:after{content:"";position:absolute;inset:auto 12% 1px;height:30%;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(0deg,rgba(255,151,79,.20),transparent)}
+.liquid-pill{
+  position:absolute;top:5px;bottom:5px;left:5px;width:calc(25% - 5px);border-radius:30px;z-index:1;
+  background:linear-gradient(150deg,rgba(255,255,255,.98) 0%,rgba(255,239,225,.94) 24%,rgba(255,177,121,.82) 62%,rgba(255,126,49,.62) 100%);
+  border:1.5px solid rgba(255,255,255,.98);
+  box-shadow:inset 0 3px 5px rgba(255,255,255,1),inset 0 -4px 8px rgba(222,91,18,.23),inset 2px 0 4px rgba(255,255,255,.72),0 5px 15px rgba(222,91,18,.25);
+  transition:transform .62s cubic-bezier(.18,1.8,.32,1),border-radius .42s cubic-bezier(.2,1.6,.3,1),filter .35s ease;pointer-events:none;
+}
+.liquid-pill:before{content:"";position:absolute;inset:2px 7% 48%;border-radius:inherit;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.96),rgba(255,255,255,.25) 58%,transparent 100%);pointer-events:none}
+.liquid-pill:after{content:"";position:absolute;inset:3px 13% auto;height:43%;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,0));pointer-events:none}
+.liquid-pill.dragging{transition:filter .15s ease;filter:saturate(1.45) brightness(1.06);border-radius:38px 25px 34px 27px}
+.dock-btn{transition:transform .42s cubic-bezier(.18,1.8,.32,1),color .2s ease}
+.dock-btn.zoomed{transform:scale(1.18)}
+.dock-btn{position:relative;z-index:2;background:none;border:none;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:11px;font-weight:750}
+.dock-btn .ico{font-size:19px}
+.dock-btn.active{color:var(--orange-dark)}
+.dock-btn.zoomed{transform:scale(1.14)}
+.dock-btn:active{transform:scale(.91)}
+.dock-btn.active .ico{filter:drop-shadow(0 2px 3px rgba(221,91,15,.22))}
+@media (prefers-reduced-motion:no-preference){.dock-btn:active .ico{animation:dockJelly .48s cubic-bezier(.2,1.7,.35,1)}@keyframes dockJelly{0%{transform:scale(1)}35%{transform:scale(1.28,.82)}68%{transform:scale(.92,1.12)}100%{transform:scale(1)}}}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.48);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal-card{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:#fff;border:2px solid var(--orange);border-radius:24px;padding:20px}
+.share-special-header{background:linear-gradient(135deg,#f47721,#ff9447);color:#fff;padding:14px 16px;border-radius:16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.link-box{display:flex;gap:8px;background:#fff8f2;border:1.5px solid var(--border);border-radius:14px;padding:8px 10px;align-items:center;margin:10px 0 14px}
+.link-box input{flex:1;border:none;background:transparent;font-size:13px;color:#333;outline:none}
+.whatsapp-btn{width:100%;border:none;background:#25D366;color:#fff;padding:12px;border-radius:14px;font-weight:800;font-size:15px;margin-bottom:10px}
+.form-group{margin-bottom:11px}
+.form-group label{display:block;font-size:12.5px;font-weight:700;color:#74330b;margin-bottom:4px}
+.form-group input,.form-group select,.form-group textarea{width:100%;border:1.5px solid var(--border);border-radius:11px;padding:10px;font-family:inherit;font-size:14px;background:#fffaf6}
+.admin-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.admin-tab{flex:1;border:1.5px solid var(--border);background:#fff8f2;color:#74330b;padding:8px;border-radius:10px;font-weight:700;font-size:12.5px}
+.admin-tab.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:999px;font-size:13.5px;z-index:90}
+
+/* Balanced readability: enlarge page content only; keep bottom navigation normal */
+body{font-size:15px;line-height:1.55;overflow-y:auto;-webkit-overflow-scrolling:touch}
+main{font-size:15px}
+.panel{line-height:1.6}
+h2{font-size:19px;line-height:1.35}
+.muted{font-size:14px;line-height:1.5}
+.card{font-size:16px;line-height:1.45;padding:17px 13px}
+.card small{font-size:12.5px;line-height:1.4}
+.topic{font-size:15.5px;line-height:1.5;padding:15px}
+.option{font-size:15.5px;line-height:1.55;padding:14px}
+.note-pill{font-size:16px;line-height:1.45;padding:16px 22px}
+.note-card h3{font-size:17px;line-height:1.4}
+.note-card p{font-size:15.5px;line-height:1.7}
+.feedback{font-size:15px;line-height:1.6}
+.primary{font-size:14px;padding:10px 16px}
+.back-btn{font-size:13.5px;padding:7px 14px}
+.form-group label{font-size:13px}
+.form-group input,.form-group select,.form-group textarea{font-size:14.5px;min-height:42px}
+/* Bottom Home / Notes / Profiles / Score History stays at its original size */
+.dock-btn{font-size:11px;padding:7px 4px}
+.dock-btn .ico{font-size:19px}
+.setting-copy b{font-size:14px}
+.setting-copy small{font-size:12px;line-height:1.45}
+
+/* Class selection screen: fixed viewport, no accidental page scrolling */
+body.class-screen-active{height:100vh;height:100dvh;overflow:hidden!important; padding-bottom:0; touch-action:pan-x;}
+body.class-screen-active #classSelectScreen, body.class-screen-active #classNextScreen, body.class-screen-active #comingSoonScreen{height:100vh;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none;touch-action:pan-x;}
+#classSelectScreen{
+  height:100vh;height:100dvh;min-height:0;padding:18px 16px 18px;overflow:hidden;
+  background:linear-gradient(160deg,#fff8f1 0%,#fff 55%,#fff0e4 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.class-select-wrap{width:100%;max-width:560px}
+.class-select-brand{text-align:center;color:#df6414;font-size:13px;font-weight:800;letter-spacing:1.5px}
+.class-select-title{text-align:center;font-size:26px;font-weight:900;margin:8px 0 6px;color:#29221d}
+.class-select-subtitle{text-align:center;color:#777;font-size:14px;margin:0 0 22px}
+.class-select-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.class-choice{
+  min-height:76px;border:1.5px solid #ffd1b0;border-radius:17px;
+  background:#fff;color:#4b3324;font-size:17px;font-weight:800;
+  box-shadow:0 5px 14px rgba(180,90,30,.08);cursor:pointer;
+}
+.class-choice:active{transform:scale(.98);background:#fff1e6}
+.class-select-note{text-align:center;color:#888;font-size:12px;margin-top:20px}
+#classNextScreen{
+  height:100vh;height:100dvh;min-height:0;padding:18px 18px;overflow:hidden;background:linear-gradient(160deg,#fff8f1,#fff);
+  display:none;align-items:center;justify-content:center;
+}
+.class-next-card{
+  width:100%;max-width:440px;background:#fff;border:1.5px solid #ffd1b0;
+  border-radius:24px;padding:26px 20px;text-align:center;
+  box-shadow:0 12px 34px rgba(180,90,30,.12)
+}
+.class-next-title{font-size:23px;font-weight:900;margin:0 0 8px;color:#3a2b21}
+.class-next-sub{color:#777;font-size:14px;margin:0 0 20px}
+.semester-choice{
+  width:100%;padding:16px;margin:8px 0;border:0;border-radius:14px;
+  background:linear-gradient(135deg,#f7822e,#e36310);color:#fff;
+  font-size:16px;font-weight:800;cursor:pointer
+}
+.semester-choice.secondary{background:#fff1e6;color:#a64b0c;border:1px solid #ffd1b0}
+.class-back{margin-top:14px;background:transparent;border:0;color:#a64b0c;font-weight:700;padding:12px;cursor:pointer}
+#comingSoonScreen{
+  height:100vh;height:100dvh;min-height:0;padding:18px;overflow:hidden;background:#fff8f1;display:none;
+  align-items:center;justify-content:center;text-align:center
+}
+.coming-soon-card{max-width:420px;background:#fff;border:1.5px solid #ffd1b0;border-radius:22px;padding:30px 22px;box-shadow:0 10px 28px rgba(180,90,30,.10)}
+.coming-soon-card h2{margin:0 0 8px;color:#df6414}
+.coming-soon-card p{color:#777;margin:0}
+@media(max-width:360px){.class-select-grid{gap:8px}.class-choice{font-size:15px;min-height:68px}}
+
+/* Universal Liquid Jelly press feedback: applies to every tappable app control */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes appJellyPress {
+    0%   { transform: scale(1); }
+    30%  { transform: scale(1.035, .975); }
+    58%  { transform: scale(.985, 1.025); }
+    82%  { transform: scale(1.008, .995); }
+    100% { transform: scale(1); }
+  }
+  button:active:not(.dock-btn),
+  .card:active, .topic:active, .option:active,
+  .note-pill:active, .history-item:active,
+  .share-icon-btn:active, .admin-tab:active,
+  .setting-row:active, [role="button"]:active,
+  a:active {
+    transform-origin: center;
+    animation: appJellyPress .48s cubic-bezier(.22, .75, .25, 1) both;
+  }
+  .primary:active, .back-btn:active, .class-choice:active,
+  .whatsapp-btn:active {
+    box-shadow: inset 0 2px 7px rgba(255,255,255,.42),
+                0 5px 14px rgba(226,100,20,.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .card, .topic, .option, .note-pill, .history-item { transition: none !important; }
+}
+
+/* Welcome intro + delayed jelly navigation */
+#artsWelcomeSplash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 38%,#ffbf83 0%,#f47b2b 38%,#c94d0b 100%);animation:welcomeFadeOut .65s ease 2.05s forwards;pointer-events:auto}
+.welcome-glass-card{position:relative;z-index:2;width:min(84vw,360px);padding:42px 24px 34px;text-align:center;border:1px solid rgba(255,255,255,.58);border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,245,235,.13));box-shadow:inset 0 2px 2px rgba(255,255,255,.72),inset 0 -12px 30px rgba(155,55,0,.12),0 24px 65px rgba(111,38,0,.28);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);animation:welcomeCardIn .9s cubic-bezier(.18,1.5,.35,1) both}
+.welcome-mark{width:76px;height:76px;margin:0 auto 22px;display:grid;place-items:center;border-radius:25px;color:#c84c08;font-size:25px;font-weight:1000;letter-spacing:-1px;background:linear-gradient(145deg,#fff,#ffe1c6);box-shadow:inset 0 3px 7px #fff,0 10px 25px rgba(119,42,0,.22);animation:welcomeMarkPulse 1.4s ease-in-out infinite alternate}
+.welcome-kicker{font-size:12px;letter-spacing:4px;font-weight:800;color:rgba(255,255,255,.9)}.welcome-name{margin-top:7px;font-size:clamp(27px,8vw,36px);font-weight:1000;letter-spacing:1px;color:#fff;text-shadow:0 3px 15px rgba(115,37,0,.24)}.welcome-subtitle{margin-top:8px;color:rgba(255,255,255,.88);font-size:13px;letter-spacing:1.2px}
+.welcome-loader{height:4px;width:118px;margin:27px auto 0;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}.welcome-loader span{display:block;width:40%;height:100%;border-radius:99px;background:#fff;animation:welcomeLoading 1.65s ease-in-out forwards}
+.welcome-orbit{position:absolute;border:1px solid rgba(255,255,255,.22);border-radius:50%;animation:welcomeOrbit 5s linear infinite}.orbit-one{width:75vw;height:75vw}.orbit-two{width:115vw;height:115vw;animation-direction:reverse}
+@keyframes welcomeFadeOut{to{opacity:0;visibility:hidden}}@keyframes welcomeCardIn{from{opacity:0;transform:translateY(30px) scale(.78)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes welcomeMarkPulse{to{transform:scale(1.08) rotate(3deg)}}@keyframes welcomeLoading{from{width:0}to{width:100%}}@keyframes welcomeOrbit{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes tapJellySequence{0%{transform:scale(1)}30%{transform:scale(1.035,.975)}58%{transform:scale(.985,1.025)}82%{transform:scale(1.008,.995)}100%{transform:scale(1)}}.tap-jelly-playing{animation:tapJellySequence .48s cubic-bezier(.22,.75,.25,1) both!important;transform-origin:center;will-change:transform}
+
+
+/* Notes preview, full reading page, and WhatsApp-like image viewer */
+.note-preview-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0;color:#444}
+.note-read-more{border:0;background:transparent;color:var(--orange-dark);font-weight:800;padding:5px 0;cursor:pointer}
+.note-card-image{width:100%;max-height:210px;object-fit:cover;border-radius:13px;margin-top:9px;cursor:zoom-in;background:#fff4eb}
+.full-note-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;font-size:16px;margin-top:12px}
+.full-note-image-wrap img{width:100%;max-height:360px;object-fit:contain;border-radius:14px;margin-top:16px;cursor:zoom-in;background:#fff4eb}
+.admin-image-preview{margin-top:8px}.admin-image-preview img{max-width:100%;max-height:180px;object-fit:contain;border-radius:12px}
+.image-viewer{position:fixed;inset:0;z-index:10050;background:rgba(0,0,0,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;touch-action:none}
+.image-viewer.hidden{display:none}.image-viewer-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;z-index:2;opacity:1;transition:opacity .18s ease;pointer-events:auto}
+.image-viewer-top.toolbar-hidden{opacity:0;pointer-events:none}
+.image-viewer-tools{display:flex;gap:8px}.image-viewer button{border:1px solid rgba(255,255,255,.35);background:rgba(35,35,35,.72);color:white;border-radius:99px;min-width:40px;height:40px;padding:0 12px;font-size:15px;font-weight:700}
+.image-viewer-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.image-viewer-stage img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none}
+
+</style>
+</head>
+<body class="class-screen-active">
+<div id="artsWelcomeSplash" aria-label="Welcome to ARTS MASTER">
+  <div class="welcome-orbit orbit-one"></div><div class="welcome-orbit orbit-two"></div>
+  <div class="welcome-glass-card">
+    <div class="welcome-mark">AM</div>
+    <div class="welcome-kicker">WELCOME TO</div>
+    <div class="welcome-name">ARTS MASTER</div>
+    <div class="welcome-subtitle">Your learning space</div>
+    <div class="welcome-loader"><span></span></div>
+  </div>
+</div>
+<section id="classSelectScreen">
+  <div class="class-select-wrap">
+    <div class="class-select-brand">ARTS MASTER</div>
+    <h1 class="class-select-title">Choose Your Class</h1>
+    <p class="class-select-subtitle">তোমার ক্লাস নির্বাচন করো</p>
+    <div class="class-select-grid">
+      <button class="class-choice" data-class="1">Class 1</button>
+      <button class="class-choice" data-class="2">Class 2</button>
+      <button class="class-choice" data-class="3">Class 3</button>
+      <button class="class-choice" data-class="4">Class 4</button>
+      <button class="class-choice" data-class="5">Class 5</button>
+      <button class="class-choice" data-class="6">Class 6</button>
+      <button class="class-choice" data-class="7">Class 7</button>
+      <button class="class-choice" data-class="8">Class 8</button>
+      <button class="class-choice" data-class="9">Class 9</button>
+      <button class="class-choice" data-class="10">Class 10</button>
+      <button class="class-choice" data-class="11">Class 11</button>
+      <button class="class-choice" data-class="12">Class 12</button>
+    </div>
+    <p class="class-select-note">প্রথমে নিজের ক্লাস বেছে নাও</p>
+  </div>
+</section>
+
+<section id="classNextScreen">
+  <div class="class-next-card">
+    <h2 class="class-next-title">Class 11</h2>
+    <p class="class-next-sub">তোমার Semester নির্বাচন করো</p>
+    <button class="semester-choice" id="semesterOneBtn">Semester 1</button>
+    <button class="semester-choice secondary" id="semesterTwoBtn">Semester 2</button>
+    <button class="class-back" id="backToClassBtn">← Back to Classes</button>
+  </div>
+</section>
+
+<section id="registrationScreen" style="display:none;min-height:100vh;min-height:100dvh;padding:24px 18px;background:linear-gradient(160deg,#fff8f1 0%,#fff 55%,#fff0e4 100%);align-items:center;justify-content:center;">
+  <div style="width:100%;max-width:440px;background:#fff;border:1.5px solid #ffd1b0;border-radius:24px;padding:24px 20px;box-shadow:0 12px 34px rgba(180,90,30,.12)">
+    <div style="text-align:center;color:#df6414;font-weight:900;letter-spacing:1px;font-size:13px">GuRuKuL STUDENT REGISTRATION</div>
+    <h2 style="text-align:center;margin:10px 0 6px;color:#35271f">Student Registration</h2>
+    <p style="text-align:center;color:#777;font-size:13px;margin:0 0 18px">তোমার নাম লিখে রেজিস্ট্রেশন সম্পূর্ণ করো।</p>
+    <div style="background:#fff4eb;border-radius:12px;padding:11px 13px;margin-bottom:14px;color:#8b4517;font-weight:800" id="registrationClassLabel">Selected Class</div>
+    <label for="studentRegistrationName" style="display:block;font-weight:700;margin:10px 0 6px">Student Name</label>
+    <input id="studentRegistrationName" type="text" maxlength="80" autocomplete="name" placeholder="তোমার পুরো নাম" style="width:100%;padding:13px;border:1px solid #e8c8b2;border-radius:11px;font:inherit;box-sizing:border-box">
+    <label for="studentRegistrationMobile" style="display:block;font-weight:700;margin:12px 0 6px">Mobile Number</label>
+    <input id="studentRegistrationMobile" type="tel" inputmode="tel" minlength="10" maxlength="15" autocomplete="tel" placeholder="মোবাইল নম্বর" style="width:100%;padding:13px;border:1px solid #e8c8b2;border-radius:11px;font:inherit;box-sizing:border-box">
+    <label for="studentRegistrationEmail" style="display:block;font-weight:700;margin:12px 0 6px">Email ID</label>
+    <input id="studentRegistrationEmail" type="email" maxlength="120" autocomplete="email" placeholder="Email address" style="width:100%;padding:13px;border:1px solid #e8c8b2;border-radius:11px;font:inherit;box-sizing:border-box">
+    <p id="studentRegistrationStatus" style="font-size:12px;color:#777;min-height:18px;margin:9px 0"></p>
+    <button id="submitStudentRegistration" type="button" style="width:100%;padding:13px;border:0;border-radius:12px;background:#f47721;color:#fff;font-weight:800;font-size:15px">Submit Registration</button>
+    <p style="font-size:11px;color:#888;text-align:center;margin:12px 0 0">তোমার নাম ও নির্বাচিত ক্লাস Admin Panel-এর Registration তালিকায় দেখা যাবে।</p>
+  </div>
+</section>
+
+<div id="existingApp" style="display:none">
+<div id="toast" class="toast hidden"></div>
+<div id="imageViewer" class="image-viewer hidden" aria-modal="true" role="dialog">
+  <div class="image-viewer-top" id="imageViewerToolbar">
+    <button id="downloadImage" aria-label="Download image" title="Download">⬇ Download</button>
+    <div class="image-viewer-tools"><button id="zoomOutImage" aria-label="Zoom out">−</button><button id="zoomInImage" aria-label="Zoom in">+</button><button id="rotateImage" aria-label="Rotate image">↻</button><button id="closeImageViewer" aria-label="Close image">✕</button></div>
+  </div>
+  <div id="imageViewerStage" class="image-viewer-stage"><img id="imageViewerImg" alt="Opened note image" draggable="false"></div>
+</div>
+<header>
+  <div class="header-top">
+    <div class="class-badge" id="secretHeaderTrigger">Class - 11 (Sem - 1)</div>
+    <div class="header-actions">
+      <span class="app-tag">GuRuKuL</span>
+      <button class="share-icon-btn" id="openSettingsBtn" aria-label="Settings" title="Settings">⚙️</button>
+      <button class="share-icon-btn" id="headerShareBtn" aria-label="Share">🔗</button>
+    </div>
+  </div>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search subjects or topics...">
+    <button class="clear-search" id="clearSearchBtn">✕</button>
+  </div>
+</header>
+
+<!-- Broadcast Notification Banner (Visible to all students when admin uploads a note) -->
+<div id="notifBanner" class="notif-banner hidden">
+  <div class="notif-card">
+    <div>
+      <span class="notif-badge">🔔 নতুন নোটস আপডেট</span>
+      <div id="notifText" style="font-size:13.5px;font-weight:700;color:#5c2705;line-height:1.45"></div>
+      <small id="notifTime" class="muted"></small>
+    </div>
+    <button id="dismissNotifBtn" style="border:none;background:rgba(244,119,33,0.16);color:#8d3e0a;border-radius:50%;width:24px;height:24px;font-weight:800">✕</button>
+  </div>
+</div>
+
+<main>
+  <section id="view-home-subjects" class="panel">
+    <div class="row" style="margin-bottom:4px">
+      <h2 style="margin:0">Choose a Subject</h2>
+      <span class="sync-pill" id="syncStatusPill">🌐 Live Shared Sync</span>
+    </div>
+    <p class="muted" id="homeSemesterDescription">Select a Class 11 Semester 1 Arts subject to start practicing MCQs.</p>
+    <div class="grid" id="subjectsGrid"></div>
+    <p id="homeNoResult" class="muted hidden" style="text-align:center;padding:22px 0;">No matching subjects or topics found.</p>
+  </section>
+  <section id="view-home-topics" class="panel hidden">
+    <div class="row">
+      <h2 id="topicHeaderTitle">Choose a Topic</h2>
+      <button class="back-btn" id="backToSubjectsBtn">← Back</button>
+    </div>
+    <div id="topicsList"></div>
+  </section>
+  <section id="view-home-quiz" class="panel hidden">
+    <div class="row">
+      <div><div class="muted" id="quizMetaLabel"></div><h2 id="quizQuestionText" style="margin-top:4px"></h2></div>
+      <div class="row" style="gap:8px"><span class="muted" id="quizCounter" style="font-weight:800"></span><button class="back-btn" id="quitQuizBtn">← Back</button></div>
+    </div>
+    <div class="progress"><div class="bar" id="quizProgressBar"></div></div>
+    <div id="quizOptions"></div>
+    <div id="quizFeedback" class="feedback hidden"></div>
+    <div class="row"><span class="muted" id="quizLiveScore" style="font-weight:700"></span><button class="primary hidden" id="quizNextBtn">Next Question →</button></div>
+  </section>
+  <section id="view-home-result" class="panel hidden">
+    <h2>🏆 Quiz Completed!</h2>
+    <p id="quizResultSummary" style="font-size:16px;margin:12px 0"></p>
+    <div class="row"><button class="primary" id="playAgainBtn">Play Again</button><button class="back-btn" id="resultBackTopicsBtn">← Back</button></div>
+  </section>
+  <section id="view-notes-subjects" class="panel hidden">
+    <h2 id="notesSemesterHeading">📚 Notes (Sem - 1)</h2>
+    <div class="notes-pill-list" id="notesPillList"></div>
+    <div id="notesSearchResults" class="hidden" style="margin-top:12px"></div>
+  </section>
+  <section id="view-notes-detail" class="panel hidden">
+    <div class="row"><h2 id="notesDetailTitle">Notes</h2><button class="back-btn" id="backToNotesPillsBtn">← Back</button></div>
+    <div id="notesDetailList"></div>
+  </section>
+  <section id="view-note-full" class="panel hidden">
+    <div class="row"><h2 id="fullNoteTitle">Notes</h2><button class="back-btn" id="backFromFullNoteBtn">← Back</button></div>
+    <div id="fullNoteContent" class="full-note-content"></div>
+    <div id="fullNoteImageWrap" class="full-note-image-wrap hidden"></div>
+  </section>
+  <section id="view-profiles" class="panel hidden">
+    <h2>👤 Student Profile</h2>
+    <div class="form-group" style="margin-top:14px"><label>Student Name</label><input type="text" id="profileName" placeholder="Enter your name..."></div>
+    <div class="form-group"><label>School Name</label><input type="text" id="profileSchool" placeholder="Enter your school name..."></div>
+    <div class="row" style="margin-top:12px"><button class="primary" id="saveProfileBtn">Save Profile</button><button class="share-icon-btn" id="profileShareBtn" style="background:var(--orange)">🔗</button></div>
+  </section>
+  <section id="view-history" class="panel hidden">
+    <div class="row"><h2>📊 Score History</h2><button class="back-btn" id="clearHistoryBtn" style="font-size:12px;padding:5px 10px">Clear History</button></div>
+    <div class="stat-box">
+      <div><div class="stat-num" id="statTotalScore">0 / 0</div><small class="muted">Total Score</small></div>
+      <div><div class="stat-num" id="statQuizCount">0</div><small class="muted">Quizzes Played</small></div>
+      <div><div class="stat-num" id="statAccuracy">0%</div><small class="muted">Accuracy</small></div>
+    </div>
+    <div id="historyList"></div>
+  </section>
+</main>
+<div class="bottom-dock-wrap">
+  <nav class="liquid-dock" id="liquidDock">
+    <div class="liquid-pill" id="liquidPill"></div>
+    <button class="dock-btn active" data-tab="home" data-idx="0"><span class="ico">🏠</span><span>Home</span></button>
+    <button class="dock-btn" data-tab="notes" data-idx="1"><span class="ico">📖</span><span>Notes</span></button>
+    <button class="dock-btn" data-tab="profiles" data-idx="2"><span class="ico">👤</span><span>Profiles</span></button>
+    <button class="dock-btn" data-tab="history" data-idx="3"><span class="ico">🎯</span><span id="dockScoreLabel">Score History</span></button>
+  </nav>
+</div>
+<div id="settingsModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="row" style="margin-bottom:8px"><h2 class="settings-modal-title">⚙️ App Settings</h2><button class="back-btn" id="closeSettingsBtn">✕ Close</button></div>
+    <p class="muted" style="font-size:12px;margin:0 0 8px">এখান থেকে অ্যাপের সাউন্ড ও ভাইব্রেশন নিয়ন্ত্রণ করুন।</p>
+    <div class="setting-row">
+      <div class="setting-copy"><b>🔊 Sound Effects</b><small>অ্যাপের ছোট সাউন্ড চালু বা বন্ধ</small></div>
+      <input class="setting-switch" type="checkbox" id="appSoundToggle" checked aria-label="Sound effects on/off">
+    </div>
+    <div class="setting-row" style="display:block">
+      <div class="row"><div class="setting-copy"><b>🎚️ Sound Volume</b><small>সাউন্ডের মাত্রা: <span id="appSoundVolumeValue">35%</span></small></div></div>
+      <input type="range" id="appSoundVolume" min="0" max="100" value="35" aria-label="Sound volume">
+    </div>
+    <div class="setting-row">
+      <div class="setting-copy"><b>📳 Vibration</b><small>অ্যাপের ট্যাপ ভাইব্রেশন চালু বা বন্ধ</small></div>
+      <input class="setting-switch" type="checkbox" id="appVibrationToggle" checked aria-label="Vibration on/off">
+    </div>
+    <button class="back-btn" id="testSettingsBtn" style="width:100%;margin-top:14px;text-align:center">▶ Test Sound & Vibration</button>
+    <p class="muted" style="font-size:11px;margin:10px 0 0">নোট: ফোনের রিংটোন/মিডিয়া ভলিউম এই সেটিংস থেকে বদলাবে না।</p>
+  </div>
+</div>
+<div id="shareModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="share-special-header"><div><div style="font-weight:800;font-size:17px">🎓 ARTS MASTER XI</div><div style="font-size:12px">Share with friends & students</div></div><button id="closeShareModal" style="background:rgba(255,255,255,0.25);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-weight:800">✕</button></div>
+    <div class="link-box"><input type="text" id="shareUrlInput" readonly><button class="primary" id="copyLinkBtn" style="padding:8px 12px;font-size:13px">Copy</button></div>
+    <button class="whatsapp-btn" id="whatsappShareBtn">💬 Share on WhatsApp</button>
+    <button class="back-btn" id="nativeShareBtn" style="width:100%;text-align:center">Share via Other Apps</button>
+  </div>
+</div>
+<div id="adminModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="row" style="margin-bottom:12px"><h2 style="margin:0">🔐 Admin Control Panel</h2><button class="back-btn" id="closeAdminModal">✕ Close</button></div>
+    <div id="adminLoginView">
+      <p class="muted" style="margin-bottom:12px">Admin ইমেইল ও পাসওয়ার্ড দিয়ে সাইন ইন করুন।</p>
+      <div class="form-group"><label>Admin Email</label><input type="email" id="adminEmailInput" placeholder="আপনার Admin email" autocomplete="username"></div>
+      <div class="form-group"><label>Password</label><input type="password" id="adminPasswordInput" placeholder="আপনার Password" autocomplete="current-password"></div>
+      <button class="primary" id="adminLoginBtn" style="width:100%">Sign in</button>
+      <p id="adminLoginStatus" class="muted" style="margin-top:10px" aria-live="polite"></p>
+    </div>
+    <div id="adminDashboardView" class="hidden">
+      <div class="row" style="margin-bottom:12px"><span class="muted" id="adminSignedInLabel">Admin signed in</span><button class="back-btn" id="adminSignOutBtn">Sign out</button></div>
+      <div class="form-group" style="margin-bottom:14px">
+        <label>যে ক্লাসের জন্য কাজ করবে সেটি বেছে নাও</label>
+        <select id="admClassSelect">
+          <option value="class1_sem1">Class 1</option><option value="class2_sem1">Class 2</option>
+          <option value="class3_sem1">Class 3</option><option value="class4_sem1">Class 4</option>
+          <option value="class5_sem1">Class 5</option><option value="class6_sem1">Class 6</option>
+          <option value="class7_sem1">Class 7</option><option value="class8_sem1">Class 8</option>
+          <option value="class9_sem1">Class 9</option><option value="class10_sem1">Class 10</option>
+          <option value="class11_sem1">Class 11 — Semester 1</option><option value="class11_sem2">Class 11 — Semester 2</option>
+          <option value="class12_sem1">Class 12</option>
+        </select>
+        <small class="muted">এখানে যে ক্লাস বেছে নেবে, Notes, MCQ, Subject ও Topic সেই ক্লাসেই সেভ হবে।</small>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-atab="notes">Upload Notes</button>
+        <button class="admin-tab" data-atab="mcq">Add MCQ</button>
+        <button class="admin-tab" data-atab="subject">Subject / Topic</button>
+        <button class="admin-tab" data-atab="registrations">Registration</button>
+        <button class="admin-tab" data-atab="image">Add Image</button>
+      </div>
+      <div id="atab-notes">
+        <div class="form-group"><label>Subject</label><select id="admNoteSubject"></select></div>
+        <div class="form-group"><label>Title</label><input type="text" id="admNoteTitle"></div>
+        <div class="form-group"><label>Notes Content</label><textarea id="admNoteBody" rows="4" placeholder="নোটের সম্পূর্ণ লেখা এখানে লিখুন..."></textarea></div>
+        <div class="form-group"><label>নোটের ছবি (ঐচ্ছিক — Original Quality)</label><input type="file" id="admNoteImage" accept="image/*"><small class="muted">ছবি কমপ্রেস বা রিসাইজ করা হবে না। Firebase Storage চালু থাকতে হবে।</small><div id="admNoteImagePreview" class="admin-image-preview hidden"></div></div>
+        <button class="primary" id="admAddNoteBtn" style="width:100%;margin-bottom:8px">Upload Notes (সবাইকে পাঠান)</button>
+        <button class="back-btn" id="admClearSubjectNotesBtn" style="width:100%;background:#ffe9e9;color:#a61b1b">🗑️ Delete All Old Notes for This Subject</button>
+        <div id="admExistingNotesList" style="margin-top:10px"></div>
+      </div>
+      <div id="atab-image" class="hidden">
+        <div class="form-group"><label>Subject নির্বাচন করুন</label><select id="admImageSubject"></select></div>
+        <div class="form-group"><label>শুধু ছবি নির্বাচন করুন</label><input type="file" id="admImageOnlyFile" accept="image/*"><small class="muted">ছবি Original Quality-তে আপলোড হবে; কোনো কমপ্রেস বা রিসাইজ করা হবে না।</small><div id="admImageOnlyPreview" class="admin-image-preview hidden"></div></div>
+        <button class="primary" id="admUploadImageOnlyBtn" style="width:100%">Upload Image to Selected Subject</button>
+        <p class="muted" style="margin-top:9px">ছবিটি নির্বাচিত Subject-এর Notes অংশে দেখা যাবে। Title বা Notes Content লিখতে হবে না।</p>
+      </div>
+      <div id="atab-mcq" class="hidden">
+        <div class="form-group"><label>Subject</label><select id="admMcqSubject"></select></div>
+        <div class="form-group"><label>Topic</label><select id="admMcqTopic"></select></div>
+        <div class="form-group"><label>Question</label><input type="text" id="admMcqQ"></div>
+        <div class="form-group"><input type="text" id="admOpt0" placeholder="Option A"></div>
+        <div class="form-group"><input type="text" id="admOpt1" placeholder="Option B"></div>
+        <div class="form-group"><input type="text" id="admOpt2" placeholder="Option C"></div>
+        <div class="form-group"><input type="text" id="admOpt3" placeholder="Option D"></div>
+        <div class="form-group"><label>Correct Answer</label><select id="admMcqCorrect"><option value="0">Option A</option><option value="1">Option B</option><option value="2">Option C</option><option value="3">Option D</option></select></div>
+        <div class="form-group"><label>Explanation</label><input type="text" id="admMcqExp"></div>
+        <button class="primary" id="admAddMcqBtn" style="width:100%">Save MCQ</button>
+      </div>
+      <div id="atab-registrations" class="hidden">
+        <div class="form-group"><label>Student Registration Requests</label><small class="muted">প্রত্যেক শিক্ষার্থীর নাম ও নির্বাচিত ক্লাস এখানে দেখা যাবে।</small></div>
+        <div id="adminRegistrationList"><p class="muted">Registration তালিকা লোড হচ্ছে…</p></div>
+      </div>
+      <div id="atab-subject" class="hidden">
+        <div class="form-group"><label>New Subject Name</label><input type="text" id="admNewSubName"></div>
+        <div class="form-group"><label>Notes Pill Label</label><input type="text" id="admNewSubPill"></div>
+        <div class="form-group"><label>Emoji Icon</label><input type="text" id="admNewSubIcon" value="📘"></div>
+        <div class="form-group"><label>First Topic</label><input type="text" id="admNewSubTopic"></div>
+        <button class="primary" id="admAddSubBtn" style="width:100%;margin-bottom:10px">Add Subject</button>
+        <div class="form-group"><label>Add Topic to Existing Subject</label><select id="admExistingSubForTopic"></select></div>
+        <div class="form-group"><input type="text" id="admAddTopicName" placeholder="Topic name"></div>
+        <button class="back-btn" id="admAddTopicBtn" style="width:100%">Add Topic</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- /existingApp -->
+
+<script>
+// Welcome splash and tap-first jelly feedback: run the animation before activating controls.
+(function(){
+  const splash = document.getElementById('artsWelcomeSplash');
+  window.setTimeout(() => { if (splash) splash.remove(); }, 2750);
+  let replaying = false;
+  // Bottom iOS dock tabs keep the original quick Jelly feedback; do not delay their navigation.
+  const selector = 'button:not(.dock-btn), a, [role="button"]:not(.dock-btn), .card, .topic, .option, .note-pill, .history-item, .setting-row, .share-icon-btn, .admin-tab';
+  document.addEventListener('click', function(event){
+    if (replaying) return;
+    const target = event.target && event.target.closest ? event.target.closest(selector) : null;
+    if (!target || target.disabled || target.closest('#artsWelcomeSplash')) return;
+    // Home / Notes / Profile dock buttons must respond immediately with their original short dock animation.
+    if (target.classList.contains('dock-btn') || target.closest('.bottom-dock-wrap')) return;
+    // Let text fields and form controls retain their normal behavior.
+    if (target.matches('input, select, textarea, label')) return;
+    event.preventDefault(); event.stopPropagation(); event.stopImmediatePropagation();
+    target.classList.remove('tap-jelly-playing');
+    void target.offsetWidth;
+    target.classList.add('tap-jelly-playing');
+    window.setTimeout(() => {
+      target.classList.remove('tap-jelly-playing');
+      replaying = true;
+      target.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true, view:window}));
+      replaying = false;
+    }, 500);
+  }, true);
+})();
+</script>
+
+<script>
+(function(){
+  const classScreen = document.getElementById('classSelectScreen');
+  const semesterScreen = document.getElementById('classNextScreen');
+  const existingApp = document.getElementById('existingApp');
+
+  function show(screen){
+    document.body.classList.toggle('class-screen-active', screen !== 'app');
+    classScreen.style.display = screen === 'classes' ? 'flex' : 'none';
+    semesterScreen.style.display = screen === 'semester' ? 'flex' : 'none';
+    const registrationScreen = document.getElementById('registrationScreen');
+    if (registrationScreen) registrationScreen.style.display = screen === 'registration' ? 'flex' : 'none';
+    existingApp.style.display = screen === 'app' ? 'block' : 'none';
+    window.scrollTo(0,0);
+  }
+
+  function openSelectedClass(classNumber, semester = 1){
+    const badge = document.getElementById('secretHeaderTrigger');
+    const notesHeading = document.getElementById('notesSemesterHeading');
+    const homeDescription = document.getElementById('homeSemesterDescription');
+    const isClass11 = Number(classNumber) === 11;
+    const semesterText = String(semester || 1);
+    window.guRuKuLSelectedClass = Number(classNumber);
+    window.guRuKuLSelectedSemester = Number(semesterText);
+    window.guRuKuLClassKey = `class${Number(classNumber)}_sem${semesterText}`;
+    try { localStorage.setItem('gurukul_selected_class_key', window.guRuKuLClassKey); } catch (_) {}
+    if(badge) badge.textContent = isClass11 ? `Class - 11 (Sem - ${semesterText})` : `Class - ${classNumber}`;
+    if(notesHeading) notesHeading.textContent = isClass11 ? `📚 Notes (Sem - ${semesterText})` : `📚 Class ${classNumber} Notes`;
+    if(homeDescription) homeDescription.textContent = isClass11 ? `Select a Class 11 Semester ${semesterText} Arts subject to start practicing MCQs.` : `Class ${classNumber} — তোমার বিষয় নির্বাচন করো।`;
+    document.title = isClass11 ? `GuRuKuL - Class 11 (Sem - ${semesterText})` : `GuRuKuL - Class ${classNumber}`;
+    let registrationDone = false;
+    try { registrationDone = localStorage.getItem('gurukul_registration_done') === 'yes'; } catch (_) {}
+    if (registrationDone) { show('app'); }
+    else {
+      const label = document.getElementById('registrationClassLabel');
+      if (label) label.textContent = isClass11 ? `তোমার ক্লাস: Class 11 — Semester ${semesterText}` : `তোমার ক্লাস: Class ${classNumber}`;
+      show('registration');
+    }
+    window.dispatchEvent(new CustomEvent('gurukul-class-changed', { detail: { classKey: window.guRuKuLClassKey } }));
+  }
+
+  document.querySelectorAll('.class-choice').forEach(button => {
+    button.addEventListener('click', () => {
+      const selectedClass = Number(button.dataset.class);
+      if(selectedClass === 11) show('semester');
+      else openSelectedClass(selectedClass, 1);
+    });
+  });
+
+  function openClass11Semester(semester){ openSelectedClass(11, semester); }
+
+  document.getElementById('semesterOneBtn').addEventListener('click', () => openClass11Semester(1));
+  document.getElementById('semesterTwoBtn').addEventListener('click', () => openClass11Semester(2));
+  document.getElementById('backToClassBtn').addEventListener('click', () => show('classes'));
+
+  // Restore the learner's previously selected class/semester on later app launches.
+  // The class picker is shown only until a valid selection has been saved on this device.
+  try {
+    const savedKey = localStorage.getItem('gurukul_selected_class_key') || '';
+    const savedMatch = savedKey.match(/^class(1[0-2]|[1-9])_sem([12])$/);
+    if (savedMatch) {
+      const savedClass = Number(savedMatch[1]);
+      const savedSemester = savedClass === 11 ? Number(savedMatch[2]) : 1;
+      openSelectedClass(savedClass, savedSemester);
+    } else {
+      show('classes');
+    }
+  } catch (_) {
+    show('classes');
+  }
+})();
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+document.addEventListener("DOMContentLoaded", () => {
+  const DEFAULT_DATA = {
+    subjects: [
+      { id: "bengali", name: "Bengali", pillLabel: "BENGALI", icon: "📖", topics: ["সাহিত্য পরিচিতি", "গদ্য ও পদ্য"] },
+      { id: "english", name: "English", pillLabel: "ENGLISH", icon: "🔤", topics: ["Reading & Comprehension", "Grammar"] },
+      { id: "history", name: "History", pillLabel: "HISTORY", icon: "📜", topics: ["ইতিহাসের ধারণা", "প্রাচীন ভারতের ইতিহাস"] },
+      { id: "polsci", name: "Political Science", pillLabel: "POLITICAL SCIENCE", icon: "🏛️", topics: ["রাষ্ট্রের ধারণা", "রাজনৈতিক তত্ত্বের পরিচয়"] },
+      { id: "education", name: "Education", pillLabel: "EDUCATION", icon: "🎓", topics: ["শিক্ষার ধারণা", "শিক্ষার লক্ষ্য"] },
+      { id: "sanskrit", name: "Sanskrit", pillLabel: "SANSKRIT", icon: "🕉️", topics: ["সংস্কৃত শব্দভাণ্ডার", "সহজ ব্যাকরণ"] }
+    ],
+    bank: {
+      "Bengali|সাহিত্য পরিচিতি": [
+        { q: "বাংলা সাহিত্যের প্রাচীনতম নিদর্শন কোনটি?", a: ["চর্যাপদ", "শ্রীকৃষ্ণকীর্তন", "মঙ্গলকাব্য", "গীতাঞ্জলি"], c: 0, e: "চর্যাপদ বাংলা সাহিত্যের প্রাচীনতম প্রাপ্ত নিদর্শন হিসেবে স্বীকৃত।" },
+        { q: "‘গীতাঞ্জলি’ কাব্যগ্রন্থের রচয়িতা কে?", a: ["কাজী নজরুল ইসলাম", "রবীন্দ্রনাথ ঠাকুর", "মাইকেল মধুসূদন দত্ত", "জীবনানন্দ দাশ"], c: 1, e: "‘গীতাঞ্জলি’ রবীন্দ্রনাথ ঠাকুরের রচনা।" }
+      ],
+      "Bengali|গদ্য ও পদ্য": [
+        { q: "বাংলা গদ্যের জনক কাকে বলা হয়?", a: ["ঈশ্বরচন্দ্র বিদ্যাসাগর", "বঙ্কিমচন্দ্র চট্টোপাধ্যায়", "রবীন্দ্রনাথ ঠাকুর", "রামমোহন রায়"], c: 0, e: "বাংলা গদ্যকে শিল্পরূপ ও গতিশীলতা দান করেন ঈশ্বরচন্দ্র বিদ্যাসাগর।" }
+      ],
+      "English|Grammar": [
+        { q: "What is the plural of 'child'?", a: ["Childs", "Childes", "Children", "Childrens"], c: 2, e: "The irregular plural form of 'child' is 'children'." },
+        { q: "Which word is a verb in 'Birds fly high'?", a: ["Birds", "fly", "high", "the"], c: 1, e: "'Fly' expresses an action, so it is the verb." }
+      ],
+      "English|Reading & Comprehension": [
+        { q: "Choose the correct synonym of 'rapid':", a: ["Slow", "Fast", "Heavy", "Quiet"], c: 1, e: "'Rapid' means fast or quick." }
+      ],
+      "History|ইতিহাসের ধারণা": [
+        { q: "ইতিহাস মূলত কী নিয়ে আলোচনা করে?", a: ["অতীতের মানবসমাজ", "শুধু ভবিষ্যৎ", "গ্রহ-নক্ষত্র", "রাসায়নিক বিক্রিয়া"], c: 0, e: "ইতিহাস অতীতের মানবসমাজ, ঘটনা ও পরিবর্তন নিয়ে আলোচনা করে।" },
+        { q: "ইতিহাস জানার একটি গুরুত্বপূর্ণ উপাদান কী?", a: ["ঐতিহাসিক উৎস", "কল্পকাহিনি মাত্র", "অনুমান মাত্র", "গুজব"], c: 0, e: "লিখিত, প্রত্নতাত্ত্বিক ও মৌখিক উৎস থেকে ইতিহাস জানা যায়।" }
+      ],
+      "History|প্রাচীন ভারতের ইতিহাস": [
+        { q: "সিন্ধু সভ্যতার একটি বিখ্যাত শহরের নাম কী?", a: ["হরপ্পা", "পাটলিপুত্র", "কনৌজ", "তক্ষশিলা"], c: 0, e: "হরপ্পা ও মহেঞ্জোদারো সিন্ধু সভ্যতার প্রধান নগর।" }
+      ],
+      "Political Science|রাষ্ট্রের ধারণা": [
+        { q: "রাষ্ট্রের একটি প্রধান উপাদান কোনটি?", a: ["জনসমষ্টি", "খেলাধুলা", "বাজার", "পরিবার"], c: 0, e: "জনসমষ্টি রাষ্ট্রের চারটি মৌলিক উপাদানের একটি।" },
+        { q: "রাষ্ট্রের নির্দিষ্ট ভৌগোলিক এলাকাকে কী বলা হয়?", a: ["সার্বভৌমত্ব", "জনসমষ্টি", "নির্দিষ্ট ভূখণ্ড", "সরকার"], c: 2, e: "নির্দিষ্ট ভূখণ্ড রাষ্ট্রের একটি মৌলিক উপাদান।" }
+      ],
+      "Political Science|রাজনৈতিক তত্ত্বের পরিচয়": [
+        { q: "রাষ্ট্রের সর্বোচ্চ ক্ষমতাকে কী বলে?", a: ["সার্বভৌমত্ব", "জনসমষ্টি", "আইন", "সংবিধান"], c: 0, e: "অভ্যন্তরীণ ও বাহ্যিক ক্ষেত্রে রাষ্ট্রের চরম ক্ষমতাকে সার্বভৌমত্ব বলে।" }
+      ],
+      "Education|শিক্ষার ধারণা": [
+        { q: "শিক্ষার একটি গুরুত্বপূর্ণ উদ্দেশ্য কী?", a: ["সর্বাঙ্গীণ বিকাশ", "শুধু মুখস্থ করা", "শুধু নম্বর পাওয়া", "খেলাধুলা বন্ধ করা"], c: 0, e: "শিক্ষা ব্যক্তির জ্ঞান, দক্ষতা, মূল্যবোধ ও ব্যক্তিত্বের বিকাশে সাহায্য করে।" },
+        { q: "শিক্ষা কোন ধরনের প্রক্রিয়া?", a: ["শুধু একদিনের", "জীবনব্যাপী", "শুধু পরীক্ষার", "শুধু চাকরির"], c: 1, e: "শিক্ষা একটি জীবনব্যাপী বিকাশের প্রক্রিয়া।" }
+      ],
+      "Education|শিক্ষার লক্ষ্য": [
+        { q: "ব্যক্তিত্বের বিকাশ শিক্ষার কোন ধরনের লক্ষ্য?", a: ["ব্যক্তিগত লক্ষ্য", "অর্থনৈতিক লক্ষ্য", "যান্ত্রিক লক্ষ্য", "সাময়িক লক্ষ্য"], c: 0, e: "ব্যক্তির শারীরিক, মানসিক ও নৈতিক বিকাশ শিক্ষার ব্যক্তিগত লক্ষ্য।" }
+      ],
+      "Sanskrit|সংস্কৃত শব্দভাণ্ডার": [
+        { q: "‘जलम्’ শব্দের বাংলা অর্থ কী?", a: ["আগুন", "জল", "বায়ু", "মাটি"], c: 1, e: "‘जलम्’ শব্দের অর্থ জল।" },
+        { q: "‘फलम्’ শব্দের বাংলা অর্থ কী?", a: ["ফুল", "ফল", "পাতা", "গাছ"], c: 1, e: "‘फलम्’ শব্দের অর্থ ফল।" }
+      ],
+      "Sanskrit|সহজ ব্যাকরণ": [
+        { q: "‘पुस्तकम्’ শব্দের অর্থ কী?", a: ["বই", "কলম", "খাতা", "চেয়ার"], c: 0, e: "‘पुस्तकम्’ অর্থ বই।" }
+      ]
+    },
+    notes: {
+      bengali: [{ title: "চর্যাপদ — বাংলা সাহিত্যের আদি নিদর্শন", body: "হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপালের রাজদরবার থেকে চর্যাপদের পুঁথি আবিষ্কার করেন।" }],
+      english: [{ title: "Parts of Speech", body: "Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, and Interjection." }],
+      history: [{ title: "ঐতিহাসিক উপাদান", body: "প্রত্নতাত্ত্বিক ও সাহিত্যিক উৎস থেকে ইতিহাস জানা যায়।" }],
+      polsci: [{ title: "রাষ্ট্রের ৪টি মৌলিক উপাদান", body: "জনসমষ্টি, নির্দিষ্ট ভূখণ্ড, সরকার এবং সার্বভৌমত্ব।" }],
+      education: [{ title: "শিক্ষার ধারণা", body: "শিক্ষা একটি জীবনব্যাপী বিকাশের প্রক্রিয়া।" }],
+      sanskrit: [{ title: "সংস্কৃত শব্দার্থ", body: "जलम् = জল, फलम् = ফল, पुस्तकम् = বই।" }]
+    },
+    latestAlert: null
+  };
+
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const parseSafe = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } };
+
+  const makeEmptyClassData = (withDefaultSubjects = false) => ({
+    subjects: withDefaultSubjects ? clone(DEFAULT_DATA.subjects) : [],
+    bank: {}, notes: {}, latestAlert: null
+  });
+  // Starter subjects are grouped by West Bengal school level. Admin can add/edit
+  // class-specific subjects from Subject / Topic; each class is stored separately.
+  const makeSubjectsForClass = key => {
+    const match = key.match(/^class(\d+)_sem([12])$/);
+    const cls = match ? Number(match[1]) : 11;
+    const subject = (id, name, icon, topics) => ({ id, name, pillLabel: name.toUpperCase(), icon, topics });
+    if (cls <= 5) return [
+      subject("bengali", "বাংলা", "📖", ["পাঠ", "ব্যাকরণ"]),
+      subject("english", "English", "🔤", ["Reading", "Grammar"]),
+      subject("mathematics", "গণিত", "➗", ["সংখ্যা", "যোগ-বিয়োগ"]),
+      subject("environment", "পরিবেশ পরিচয়", "🌱", ["আমাদের পরিবেশ", "প্রকৃতি"])
+    ];
+    if (cls <= 8) return [
+      subject("bengali", "বাংলা", "📖", ["গদ্য ও পদ্য", "ব্যাকরণ"]),
+      subject("english", "English", "🔤", ["Reading", "Grammar"]),
+      subject("mathematics", "গণিত", "➗", ["পাটিগণিত", "জ্যামিতি"]),
+      subject("history", "ইতিহাস", "📜", ["ইতিহাসের ধারণা", "প্রাচীন ও মধ্যযুগ"]),
+      subject("geography", "ভূগোল", "🌍", ["পৃথিবী", "ভারত"]),
+      subject("science", "বিজ্ঞান", "🔬", ["ভৌত বিজ্ঞান", "জীবন বিজ্ঞান"])
+    ];
+    if (cls <= 10) return [
+      subject("bengali", "বাংলা", "📖", ["গদ্য ও পদ্য", "ব্যাকরণ"]),
+      subject("english", "English", "🔤", ["Reading", "Grammar"]),
+      subject("mathematics", "গণিত", "➗", ["পাটিগণিত", "বীজগণিত", "জ্যামিতি"]),
+      subject("history", "ইতিহাস", "📜", ["আধুনিক ভারতের ইতিহাস", "বিশ্ব ইতিহাস"]),
+      subject("geography", "ভূগোল", "🌍", ["প্রাকৃতিক ভূগোল", "ভারত ও বিশ্ব"]),
+      subject("physical_science", "ভৌত বিজ্ঞান", "⚗️", ["পদার্থবিদ্যা", "রসায়ন"]),
+      subject("life_science", "জীবন বিজ্ঞান", "🧬", ["জীবজগৎ", "জীবন প্রক্রিয়া"])
+    ];
+    return clone(DEFAULT_DATA.subjects);
+  };
+  const makeInitialClassData = key => {
+    if (key === "class11_sem1") return clone(DEFAULT_DATA);
+    const data = makeEmptyClassData(false);
+    data.subjects = makeSubjectsForClass(key);
+    return data;
+  };
+  let currentClassKey = window.guRuKuLClassKey || (() => { try { return localStorage.getItem("gurukul_selected_class_key") || "class11_sem1"; } catch (_) { return "class11_sem1"; } })();
+  let cloudClassData = {};
+  let legacyClass11Data = clone(DEFAULT_DATA);
+  let appData = makeInitialClassData(currentClassKey);
+  let scoreHistory = parseSafe("arts_master_xi_lang_history", []);
+  let userProfile = parseSafe("arts_master_xi_lang_profile", { name: "", school: "" });
+  // Replace this placeholder with the Admin user's Firebase Authentication UID.
+  // The same UID must be used in the Firestore Security Rules.
+  const ADMIN_UID = "vgvNeNN2uxRFv1StClbjrs1OsC32";
+  let auth = null, currentAuthUser = null;
+  let registrationUnsubscribe = null;
+  let registrationRequests = [];
+  let isAdminUnlocked = false, activeTab = "home";
+  let homeState = { screen: "subjects", subjectName: "", topicName: "", questions: [], index: 0, points: 0, answered: false };
+  let notesState = { screen: "pills", subjectId: "" };
+  let lastSeenAlertId = localStorage.getItem("arts_master_xi_seen_alert") || "";
+
+  const $ = id => document.getElementById(id);
+  const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.add("hidden"), 2500); };
+  const hideViews = () => ["view-home-subjects","view-home-topics","view-home-quiz","view-home-result","view-notes-subjects","view-notes-detail","view-note-full","view-profiles","view-history"].forEach(id => $(id).classList.add("hidden"));
+
+  // Mobile/browser Back button: keep an in-app page history instead of closing the app.
+  let restoringAppHistory = false;
+  let lastAppRouteKey = "home:subjects";
+  function appRouteSnapshot() {
+    return { tab: activeTab, home: clone(homeState), notes: clone(notesState), search: $("searchInput")?.value || "" };
+  }
+  function recordAppNavigation() {
+    if (restoringAppHistory) return;
+    const snap = appRouteSnapshot();
+    const key = `${snap.tab}:${snap.tab === "home" ? snap.home.screen + ":" + (snap.home.subjectName || "") : snap.tab === "notes" ? snap.notes.screen + ":" + (snap.notes.subjectId || "") : snap.tab}`;
+    if (key === lastAppRouteKey) return;
+    lastAppRouteKey = key;
+    try { history.pushState({ artsMasterPage: true, snapshot: snap }, "", location.href); } catch (_) {}
+  }
+  function restoreAppNavigation(snap) {
+    if (!snap) return;
+    restoringAppHistory = true;
+    activeTab = snap.tab || "home";
+    homeState = snap.home || homeState;
+    notesState = snap.notes || notesState;
+    $("searchInput").value = snap.search || "";
+    switchTab(activeTab);
+    restoringAppHistory = false;
+    const current = appRouteSnapshot();
+    lastAppRouteKey = `${current.tab}:${current.tab === "home" ? current.home.screen + ":" + (current.home.subjectName || "") : current.tab === "notes" ? current.notes.screen + ":" + (current.notes.subjectId || "") : current.tab}`;
+  }
+  try { history.replaceState({ artsMasterRoot: true, snapshot: appRouteSnapshot() }, "", location.href); } catch (_) {}
+  window.addEventListener("popstate", event => {
+    if (event.state?.snapshot) { restoreAppNavigation(event.state.snapshot); return; }
+    // At the first app page, keep the app open rather than letting Back exit immediately.
+    try { history.pushState({ artsMasterRoot: true, snapshot: appRouteSnapshot() }, "", location.href); } catch (_) {}
+    toast("আপনি Home পেজে আছেন।");
+  });
+
+  const ROOM_ID = "arts_master_xi_class11_sem1_live";
+  const bcast = ("BroadcastChannel" in window) ? new BroadcastChannel(ROOM_ID) : null;
+
+  // Firebase project configuration supplied by the app owner.
+  const firebaseConfig = {
+    apiKey: "AIzaSyCmL6wGI1EP0xOYty-wmGPpWlYI0iW08C0",
+    authDomain: "arts-master-f21f7.firebaseapp.com",
+    projectId: "arts-master-f21f7",
+    storageBucket: "arts-master-f21f7.firebasestorage.app",
+    messagingSenderId: "933800692131",
+    appId: "1:933800692131:web:41f9cc30827331d66ef216",
+    measurementId: "G-XSQM3354TC"
+  };
+
+  let db = null, sharedDocRef = null, storage = null;
+  try {
+    const fbApp = initializeApp(firebaseConfig);
+    db = getFirestore(fbApp);
+    storage = getStorage(fbApp);
+    auth = getAuth(fbApp);
+    sharedDocRef = doc(db, "artifacts", ROOM_ID, "public", "shared_state");
+    onAuthStateChanged(auth, user => {
+      currentAuthUser = user;
+      isAdminUnlocked = !!(user && ADMIN_UID !== "PASTE_ADMIN_UID_HERE" && user.uid === ADMIN_UID);
+      if (user && !isAdminUnlocked) {
+        signOut(auth).catch(() => {});
+        currentAuthUser = null;
+      }
+      if (!$("adminModal").classList.contains("hidden")) {
+        $("adminLoginView").classList.toggle("hidden", isAdminUnlocked);
+        $("adminDashboardView").classList.toggle("hidden", !isAdminUnlocked);
+        if (isAdminUnlocked) fillAdmin();
+      }
+    });
+    setSyncPill("☁️ Connecting to Firebase…");
+  } catch (error) {
+    console.error("Firebase initialization failed:", error);
+    setSyncPill("⚠️ Firebase setup error");
+  }
+
+  const registrationsCollection = () => collection(db, "studentRegistrations");
+
+  async function submitStudentRegistration() {
+    const nameInput = $("studentRegistrationName");
+    const status = $("studentRegistrationStatus");
+    const button = $("submitStudentRegistration");
+    const name = (nameInput?.value || "").trim();
+    const mobile = ($("studentRegistrationMobile")?.value || "").trim();
+    const email = ($("studentRegistrationEmail")?.value || "").trim();
+    if (!name) { status.textContent = "আগে তোমার নাম লিখো।"; return; }
+    if (!/^\+?[0-9]{10,15}$/.test(mobile)) { status.textContent = "সঠিক Mobile Number লিখো (১০–১৫ সংখ্যা)।"; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = "সঠিক Email ID লিখো।"; return; }
+    if (!db) { status.textContent = "Firebase সংযোগ পাওয়া যাচ্ছে না। ইন্টারনেট চালু করে আবার চেষ্টা করো।"; return; }
+    const classKey = window.guRuKuLClassKey || currentClassKey;
+    const match = String(classKey).match(/^class(\d+)_sem(\d+)$/);
+    const classNo = match ? Number(match[1]) : 11;
+    const sem = match ? Number(match[2]) : 1;
+    const classLabel = classNo === 11 ? `Class 11 — Semester ${sem}` : `Class ${classNo}`;
+    button.disabled = true; button.textContent = "Submitting…"; status.textContent = "রেজিস্ট্রেশন জমা হচ্ছে…";
+    try {
+      await addDoc(registrationsCollection(), { name, mobile, email, classKey, classLabel, status: "New", createdAt: Date.now() });
+      try { localStorage.setItem("gurukul_registration_done", "yes"); localStorage.setItem("gurukul_student_name", name); } catch (_) {}
+      if (userProfile) { userProfile.name = name; try { localStorage.setItem("arts_master_xi_lang_profile", JSON.stringify(userProfile)); } catch (_) {} }
+      status.textContent = "রেজিস্ট্রেশন সফল হয়েছে। অ্যাপ খুলছে…";
+      showExistingAppFromRegistration();
+    } catch (error) {
+      console.error("Student registration failed:", error);
+      status.textContent = error?.code === "permission-denied" ? "Firebase Rules-এ Registration জমা দেওয়ার অনুমতি নেই। Admin-এর সাহায্য নাও।" : "রেজিস্ট্রেশন জমা হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করো।";
+    } finally { button.disabled = false; button.textContent = "Submit Registration"; }
+  }
+
+  function showExistingAppFromRegistration() {
+    const screen = document.getElementById("registrationScreen");
+    if (screen) screen.style.display = "none";
+    document.body.classList.remove("class-screen-active");
+    const app = document.getElementById("existingApp");
+    if (app) app.style.display = "block";
+    window.scrollTo(0, 0);
+  }
+  $("submitStudentRegistration")?.addEventListener("click", submitStudentRegistration);
+  $("studentRegistrationName")?.addEventListener("keydown", e => { if (e.key === "Enter") submitStudentRegistration(); });
+
+  function setSyncPill(text) {
+    const el = $("syncStatusPill");
+    if (el) el.textContent = text;
+  }
+
+  function requestBrowserNotification(title, body) {
+    if ("Notification" in window && Notification.permission === "granted") {
+      try { new Notification(title, { body }); } catch (_) {}
+    } else if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission().then(perm => {
+        if (perm === "granted") {
+          try { new Notification(title, { body }); } catch (_) {}
+        }
+      }).catch(() => {});
+    }
+  }
+
+  function getClassData(key) {
+    if (key === "class11_sem1") return clone(legacyClass11Data);
+    const starter = makeInitialClassData(key);
+    const saved = cloudClassData[key];
+    if (!saved) return starter;
+    const data = { ...starter, ...clone(saved) };
+    // Older cloud records may exist with an empty subject list; show the class starter list.
+    if (!Array.isArray(data.subjects) || data.subjects.length === 0) data.subjects = starter.subjects;
+    if (!data.bank) data.bank = {};
+    if (!data.notes) data.notes = {};
+    return data;
+  }
+
+  function updateClassHeader() {
+    const match = currentClassKey.match(/^class(\d+)_sem(\d+)$/);
+    if (!match) return;
+    const classNo = Number(match[1]), sem = Number(match[2]);
+    const badge = $("secretHeaderTrigger"), notesHeading = $("notesSemesterHeading"), homeDescription = $("homeSemesterDescription");
+    if (badge) badge.textContent = classNo === 11 ? `Class - 11 (Sem - ${sem})` : `Class - ${classNo}`;
+    if (notesHeading) notesHeading.textContent = classNo === 11 ? `📚 Notes (Sem - ${sem})` : `📚 Class ${classNo} Notes`;
+    if (homeDescription) homeDescription.textContent = classNo === 11 ? `Select a Class 11 Semester ${sem} Arts subject to start practicing MCQs.` : `Class ${classNo} — তোমার বিষয় নির্বাচন করো।`;
+    document.title = classNo === 11 ? `GuRuKuL - Class 11 (Sem - ${sem})` : `GuRuKuL - Class ${classNo}`;
+  }
+
+  function setClassContext(key, refresh = true) {
+    if (!key || !/^class(1[0-2]|[1-9])_sem[12]$/.test(key)) return;
+    currentClassKey = key;
+    try { localStorage.setItem("gurukul_selected_class_key", key); } catch (_) {}
+    appData = getClassData(key);
+    updateClassHeader();
+    if (isAdminUnlocked && $("admClassSelect")) $("admClassSelect").value = key;
+    if (refresh) {
+      fillAdmin();
+      if (activeTab === "notes") renderNotesHome($("searchInput").value);
+      else { renderHomeSubjects($("searchInput").value); }
+    }
+  }
+
+  function applySharedPayload(remoteData, notifyIfNew = true) {
+    if (!remoteData) return;
+    cloudClassData = remoteData.classData || {};
+    if (remoteData.subjects) {
+      legacyClass11Data = {
+        subjects: remoteData.subjects,
+        bank: remoteData.bank || {},
+        notes: remoteData.notes || {},
+        latestAlert: remoteData.latestAlert || null
+      };
+    }
+    appData = getClassData(currentClassKey);
+    if (appData.latestAlert && appData.latestAlert.id !== lastSeenAlertId) {
+      $("notifText").textContent = appData.latestAlert.message;
+      $("notifTime").textContent = appData.latestAlert.time || "";
+      $("notifBanner").classList.remove("hidden");
+      if (notifyIfNew && lastSeenAlertId) {
+        toast("🔔 " + appData.latestAlert.message);
+        requestBrowserNotification("GuRuKuL — নতুন আপডেট", appData.latestAlert.message);
+      }
+      lastSeenAlertId = appData.latestAlert.id;
+      try { localStorage.setItem("arts_master_xi_seen_alert", lastSeenAlertId); } catch (_) {}
+    }
+    if (activeTab === "notes") {
+      if (notesState.screen === "detail" && notesState.subjectId) openNotesForSubject(notesState.subjectId);
+      else renderNotesHome($("searchInput").value);
+    } else if (activeTab === "home") {
+      if (homeState.screen === "subjects") renderHomeSubjects($("searchInput").value);
+      else if (homeState.screen === "topics") openSubjectTopics(homeState.subjectName);
+    }
+    if (isAdminUnlocked) fillAdmin();
+  }
+
+  async function publishSharedUpdate(alertMessage = "") {
+    if (alertMessage) {
+      appData.latestAlert = {
+        id: "alert_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        message: alertMessage,
+        time: new Date().toLocaleTimeString()
+      };
+      lastSeenAlertId = appData.latestAlert.id;
+      try { localStorage.setItem("arts_master_xi_seen_alert", lastSeenAlertId); } catch (_) {}
+    }
+
+    let payload;
+    if (currentClassKey === "class11_sem1") {
+      legacyClass11Data = clone(appData);
+    } else {
+      cloudClassData[currentClassKey] = clone(appData);
+    }
+    payload = {
+      subjects: legacyClass11Data.subjects,
+      bank: legacyClass11Data.bank,
+      notes: legacyClass11Data.notes,
+      latestAlert: legacyClass11Data.latestAlert,
+      classData: cloudClassData
+    };
+    if (bcast) {
+      try { bcast.postMessage({ type: "STATE_UPDATE", payload }); } catch (_) {}
+    }
+    if (sharedDocRef) {
+      try {
+        await setDoc(sharedDocRef, payload, { merge: false });
+        setSyncPill("🟢 Firebase Synced");
+      } catch (error) {
+        console.error("Firestore save failed:", error);
+        setSyncPill("🔒 Firestore permission needed");
+        toast("Cloud save হয়নি। Firebase Authentication ও Firestore Rules সেট করতে হবে।");
+      }
+    } else {
+      setSyncPill("⚠️ Firebase unavailable");
+    }
+  }
+
+  if (sharedDocRef) {
+    onSnapshot(sharedDocRef, snap => {
+      if (snap.exists()) {
+        applySharedPayload(snap.data(), true);
+        setSyncPill("🟢 Firebase Synced");
+      } else {
+        setSyncPill("☁️ Firebase ready — no cloud data yet");
+      }
+    }, error => {
+      console.error("Firestore listener failed:", error);
+      setSyncPill("🔒 Firestore permission needed");
+    });
+  }
+
+  if (bcast) {
+    bcast.onmessage = ev => {
+      if (ev.data && ev.data.type === "STATE_UPDATE" && ev.data.payload) {
+        applySharedPayload(ev.data.payload, true);
+      }
+    };
+  }
+
+
+  $("dismissNotifBtn").addEventListener("click", () => $("notifBanner").classList.add("hidden"));
+
+  function switchTab(tab) {
+    activeTab = tab;
+    recordAppNavigation();
+    const idx = { home: 0, notes: 1, profiles: 2, history: 3 }[tab] ?? 0;
+    document.querySelectorAll(".dock-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+    $("liquidPill").classList.remove("dragging");
+    $("liquidPill").style.transform = `translateX(${idx * 100}%)`;
+    hideViews();
+    if (tab === "home") {
+      if (homeState.screen === "subjects") renderHomeSubjects($("searchInput").value);
+      else if (homeState.screen === "topics") openSubjectTopics(homeState.subjectName);
+      else if (homeState.screen === "quiz") { $("view-home-quiz").classList.remove("hidden"); renderQuizQuestion(); }
+      else $("view-home-result").classList.remove("hidden");
+    } else if (tab === "notes") {
+      if (notesState.screen === "detail" && notesState.subjectId) openNotesForSubject(notesState.subjectId);
+      else renderNotesHome($("searchInput").value);
+    } else if (tab === "profiles") {
+      $("profileName").value = userProfile.name || "";
+      $("profileSchool").value = userProfile.school || "";
+      $("view-profiles").classList.remove("hidden");
+    } else renderHistoryView();
+  }
+
+  function renderHomeSubjects(q = "") {
+    homeState.screen = "subjects";
+    recordAppNavigation(); hideViews(); $("view-home-subjects").classList.remove("hidden");
+    const sQ = q.trim().toLowerCase();
+    const list = !sQ ? appData.subjects : appData.subjects.filter(s => s.name.toLowerCase().includes(sQ) || s.topics.some(t => t.toLowerCase().includes(sQ)));
+    $("homeNoResult").classList.toggle("hidden", list.length > 0);
+    $("subjectsGrid").innerHTML = list.map((s, i) => `<button class="card" data-i="${i}"><span class="emoji">${s.icon}</span>${s.name}<small>${s.topics.length} Topics</small></button>`).join("");
+    $("subjectsGrid").querySelectorAll(".card").forEach(btn => btn.addEventListener("click", () => openSubjectTopics(list[Number(btn.dataset.i)].name)));
+  }
+
+  function openSubjectTopics(name) {
+    const sub = appData.subjects.find(s => s.name === name); if (!sub) return renderHomeSubjects();
+    homeState.screen = "topics"; homeState.subjectName = name; recordAppNavigation(); hideViews(); $("view-home-topics").classList.remove("hidden");
+    $("topicHeaderTitle").textContent = `${sub.name} — Topics`;
+    $("topicsList").innerHTML = sub.topics.map((t, i) => `<button class="topic" data-ti="${i}"><span>▶ ${t}</span><span style="color:var(--orange)">Start Quiz →</span></button>`).join("");
+    $("topicsList").querySelectorAll(".topic").forEach(btn => btn.addEventListener("click", () => startQuiz(name, sub.topics[Number(btn.dataset.ti)])));
+  }
+
+  function startQuiz(subName, topicName) {
+    const isEn = subName.toLowerCase() === "english";
+    const fallbackQ = isEn
+      ? [{ q: "More questions for this topic will be added soon.", a: ["Got it", "Later"], c: 0, e: "Sample question." }]
+      : [{ q: "এই টপিকের আরও প্রশ্ন শীঘ্রই যোগ করা হবে।", a: ["ঠিক আছে", "পরে"], c: 0, e: "নমুনা প্রশ্ন।" }];
+    const qs = appData.bank[`${subName}|${topicName}`] || fallbackQ;
+    homeState = { screen: "quiz", subjectName: subName, topicName, questions: qs, index: 0, points: 0, answered: false };
+    recordAppNavigation();
+    hideViews(); $("view-home-quiz").classList.remove("hidden"); renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const q = homeState.questions[homeState.index];
+    const isEn = homeState.subjectName.toLowerCase() === "english";
+    homeState.answered = false;
+    $("quizMetaLabel").textContent = `${homeState.subjectName} • ${homeState.topicName}`;
+    $("quizQuestionText").textContent = q.q;
+    $("quizCounter").textContent = `${homeState.index + 1} / ${homeState.questions.length}`;
+    $("quizProgressBar").style.width = `${(homeState.index / homeState.questions.length) * 100}%`;
+    $("quizLiveScore").textContent = isEn ? `Score: ${homeState.points}` : `স্কোর: ${homeState.points}`;
+    $("quizFeedback").classList.add("hidden"); $("quizNextBtn").classList.add("hidden");
+    $("quizOptions").innerHTML = q.a.map((o, i) => `<button class="option" data-o="${i}">${["A","B","C","D"][i]}. ${o}</button>`).join("");
+    $("quizOptions").querySelectorAll(".option").forEach(btn => btn.addEventListener("click", () => {
+      if (homeState.answered) return; homeState.answered = true;
+      const chosen = Number(btn.dataset.o);
+      $("quizOptions").querySelectorAll(".option").forEach((b, i) => { b.disabled = true; if (i === q.c) b.classList.add("correct"); if (i === chosen && chosen !== q.c) b.classList.add("wrong"); });
+      if (chosen === q.c) homeState.points++;
+      const okPrefix = isEn ? "✅ Correct! " : "✅ সঠিক উত্তর! ";
+      const errPrefix = isEn ? `❌ Correct answer: ${q.a[q.c]}. ` : `❌ সঠিক উত্তর: ${q.a[q.c]}. `;
+      $("quizFeedback").textContent = (chosen === q.c ? okPrefix : errPrefix) + (q.e || "");
+      $("quizFeedback").classList.remove("hidden");
+      $("quizLiveScore").textContent = isEn ? `Score: ${homeState.points}` : `স্কোর: ${homeState.points}`;
+      const isLast = homeState.index === homeState.questions.length - 1;
+      $("quizNextBtn").textContent = isLast ? (isEn ? "See Result" : "ফলাফল দেখো") : (isEn ? "Next Question →" : "পরের প্রশ্ন →");
+      $("quizNextBtn").classList.remove("hidden");
+    }));
+  }
+
+  $("quizNextBtn").addEventListener("click", () => {
+    const isEn = homeState.subjectName.toLowerCase() === "english";
+    if (homeState.index < homeState.questions.length - 1) { homeState.index++; renderQuizQuestion(); }
+    else {
+      homeState.screen = "result";
+      scoreHistory.unshift({ subject: homeState.subjectName, topic: homeState.topicName, score: homeState.points, total: homeState.questions.length, date: new Date().toLocaleTimeString() });
+      try { localStorage.setItem("arts_master_xi_lang_history", JSON.stringify(scoreHistory)); } catch (_) {}
+      updateDockBadge(); hideViews(); $("view-home-result").classList.remove("hidden");
+      $("quizResultSummary").textContent = isEn
+        ? `Your Score: ${homeState.points} / ${homeState.questions.length}`
+        : `তোমার স্কোর: ${homeState.points} / ${homeState.questions.length}`;
+    }
+  });
+
+  $("backToSubjectsBtn").addEventListener("click", () => renderHomeSubjects());
+  $("quitQuizBtn").addEventListener("click", () => openSubjectTopics(homeState.subjectName));
+  $("playAgainBtn").addEventListener("click", () => startQuiz(homeState.subjectName, homeState.topicName));
+  $("resultBackTopicsBtn").addEventListener("click", () => openSubjectTopics(homeState.subjectName));
+
+  // WhatsApp-style image viewer: keeps the original uploaded image bytes, supports pinch/double-tap zoom and panning.
+  let viewerScale = 1, viewerRotation = 0, viewerX = 0, viewerY = 0;
+  let pinchStartDistance = 0, pinchStartScale = 1, lastTapAt = 0, singleTapTimer = null;
+  let panStartX = 0, panStartY = 0, panOriginX = 0, panOriginY = 0, lastTouchWasMulti = false;
+  function applyViewerTransform() { $("imageViewerImg").style.transform = `translate(${viewerX}px, ${viewerY}px) scale(${viewerScale}) rotate(${viewerRotation}deg)`; }
+  function showImageViewer(url) {
+    if (!url) return;
+    viewerScale = 1; viewerRotation = 0; viewerX = 0; viewerY = 0; lastTapAt = 0;
+    $("imageViewerImg").src = url; applyViewerTransform();
+    $("imageViewerToolbar").classList.remove("toolbar-hidden"); $("imageViewer").classList.remove("hidden");
+  }
+  function hideImageViewer() { $("imageViewer").classList.add("hidden"); $("imageViewerImg").src = ""; if (singleTapTimer) clearTimeout(singleTapTimer); }
+  function toggleViewerToolbar() { $("imageViewerToolbar").classList.toggle("toolbar-hidden"); }
+  function handleViewerTap() {
+    const now = Date.now();
+    if (now - lastTapAt < 300) {
+      if (singleTapTimer) clearTimeout(singleTapTimer); lastTapAt = 0;
+      viewerScale = viewerScale > 1 ? 1 : 2.35;
+      if (viewerScale === 1) viewerX = viewerY = 0;
+      applyViewerTransform(); return;
+    }
+    lastTapAt = now;
+    singleTapTimer = setTimeout(() => { toggleViewerToolbar(); lastTapAt = 0; }, 300);
+  }
+  $("closeImageViewer").addEventListener("click", hideImageViewer);
+  $("imageViewer").addEventListener("click", e => { if (e.target === $("imageViewer")) hideImageViewer(); });
+  $("downloadImage").addEventListener("click", () => {
+    const url = $("imageViewerImg").src; if (!url) return;
+    const a = document.createElement("a"); a.href = url; a.download = `GuRuKuL-Note-${Date.now()}`; a.target = "_blank";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("zoomInImage").addEventListener("click", () => { viewerScale = Math.min(4, viewerScale + .25); applyViewerTransform(); });
+  $("zoomOutImage").addEventListener("click", () => { viewerScale = Math.max(1, viewerScale - .25); if (viewerScale === 1) viewerX = viewerY = 0; applyViewerTransform(); });
+  $("rotateImage").addEventListener("click", () => { viewerRotation = (viewerRotation + 90) % 360; applyViewerTransform(); });
+  const viewerStage = $("imageViewerStage");
+  viewerStage.addEventListener("touchstart", e => {
+    if (e.touches.length === 2) {
+      lastTouchWasMulti = true;
+      pinchStartDistance = Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY); pinchStartScale = viewerScale;
+    } else if (e.touches.length === 1 && viewerScale > 1) {
+      panStartX = e.touches[0].clientX; panStartY = e.touches[0].clientY; panOriginX = viewerX; panOriginY = viewerY;
+    }
+  }, {passive:true});
+  viewerStage.addEventListener("touchmove", e => {
+    if (e.touches.length === 2 && pinchStartDistance) {
+      e.preventDefault(); const d = Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+      viewerScale = Math.max(1,Math.min(4,pinchStartScale*d/pinchStartDistance)); if (viewerScale === 1) viewerX = viewerY = 0; applyViewerTransform();
+    } else if (e.touches.length === 1 && viewerScale > 1) {
+      e.preventDefault(); viewerX = panOriginX + e.touches[0].clientX-panStartX; viewerY = panOriginY + e.touches[0].clientY-panStartY; applyViewerTransform();
+    }
+  }, {passive:false});
+  viewerStage.addEventListener("touchend", e => {
+    if (e.touches.length < 2) pinchStartDistance = 0;
+    if (e.changedTouches.length === 1 && !lastTouchWasMulti) handleViewerTap();
+    if (e.touches.length === 0) lastTouchWasMulti = false;
+  }, {passive:true});
+  viewerStage.addEventListener("dblclick", e => { e.preventDefault(); viewerScale = viewerScale > 1 ? 1 : 2.35; if (viewerScale === 1) viewerX = viewerY = 0; applyViewerTransform(); });
+  viewerStage.addEventListener("wheel", e => { e.preventDefault(); viewerScale = Math.max(1,Math.min(4,viewerScale + (e.deltaY < 0 ? .15 : -.15))); if (viewerScale === 1) viewerX = viewerY = 0; applyViewerTransform(); }, {passive:false});
+
+  function escapeNoteHtml(value) {
+    return String(value || "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  }
+  function openFullNote(sid, index) {
+    const sub = appData.subjects.find(s => s.id === sid), note = (appData.notes[sid] || [])[index];
+    if (!sub || !note) return;
+    notesState.screen = "full"; recordAppNavigation(); hideViews(); $("view-note-full").classList.remove("hidden");
+    $("fullNoteTitle").textContent = note.title;
+    $("fullNoteContent").textContent = note.body || "";
+    const imgWrap = $("fullNoteImageWrap");
+    if (note.imageUrl) { imgWrap.classList.remove("hidden"); imgWrap.innerHTML = `<img src="${escapeNoteHtml(note.imageUrl)}" alt="${escapeNoteHtml(note.title)}" data-open-image="${escapeNoteHtml(note.imageUrl)}">`; imgWrap.querySelector("img").addEventListener("click", () => showImageViewer(note.imageUrl)); }
+    else { imgWrap.classList.add("hidden"); imgWrap.innerHTML = ""; }
+  }
+  function renderNotesHome(q = "") {
+    notesState.screen = "pills"; notesState.subjectId = ""; recordAppNavigation(); hideViews(); $("view-notes-subjects").classList.remove("hidden");
+    const sQ = q.trim().toLowerCase();
+    if (!sQ) {
+      $("notesPillList").classList.remove("hidden"); $("notesSearchResults").classList.add("hidden");
+      $("notesPillList").innerHTML = appData.subjects.map(s => `<button class="note-pill" data-sid="${s.id}"><span>${s.icon} ${s.pillLabel || s.name}</span><span>→</span></button>`).join("");
+      $("notesPillList").querySelectorAll(".note-pill").forEach(btn => btn.addEventListener("click", () => openNotesForSubject(btn.dataset.sid)));
+      return;
+    }
+    $("notesPillList").classList.add("hidden"); $("notesSearchResults").classList.remove("hidden");
+    const matches = [];
+    appData.subjects.forEach(s => (appData.notes[s.id] || []).forEach((n, i) => {
+      if (s.name.toLowerCase().includes(sQ) || (s.pillLabel || "").toLowerCase().includes(sQ) || n.title.toLowerCase().includes(sQ) || (n.body || "").toLowerCase().includes(sQ)) matches.push({ subject: s.name, sid:s.id, index:i, ...n });
+    }));
+    $("notesSearchResults").innerHTML = matches.length ? matches.map(m => `<div class="note-card"><small style="color:var(--orange)">${escapeNoteHtml(m.subject)}</small><h3>${escapeNoteHtml(m.title)}</h3><p class="note-preview-text">${escapeNoteHtml(m.body || "")}</p><button class="note-read-more" data-sid="${m.sid}" data-index="${m.index}">পুরো পড়ুন →</button></div>`).join("") : `<p class="muted">No matching notes found.</p>`;
+    $("notesSearchResults").querySelectorAll(".note-read-more").forEach(b => b.addEventListener("click", () => openFullNote(b.dataset.sid, Number(b.dataset.index))));
+  }
+
+  function openNotesForSubject(sid) {
+    const sub = appData.subjects.find(s => s.id === sid); if (!sub) return renderNotesHome();
+    notesState.screen = "detail"; notesState.subjectId = sid; recordAppNavigation(); hideViews(); $("view-notes-detail").classList.remove("hidden");
+    $("notesDetailTitle").textContent = `${sub.icon} ${sub.pillLabel || sub.name} — Notes`;
+    const list = appData.notes[sid] || [];
+    $("notesDetailList").innerHTML = list.length ? list.map((n, i) => `<div class="note-card"><h3>${escapeNoteHtml(n.title)}</h3><p class="note-preview-text">${escapeNoteHtml(n.body || "")}</p>${n.imageUrl ? `<img class="note-card-image" src="${escapeNoteHtml(n.imageUrl)}" alt="${escapeNoteHtml(n.title)}" data-image-index="${i}">` : ""}<button class="note-read-more" data-note-index="${i}">পুরো পড়ুন →</button></div>`).join("") : `<p class="muted">No notes available yet.</p>`;
+    $("notesDetailList").querySelectorAll(".note-read-more").forEach(b => b.addEventListener("click", () => openFullNote(sid, Number(b.dataset.noteIndex))));
+    $("notesDetailList").querySelectorAll(".note-card-image").forEach(img => img.addEventListener("click", () => showImageViewer(img.src)));
+  }
+
+  $("backFromFullNoteBtn").addEventListener("click", () => openNotesForSubject(notesState.subjectId));
+  $("backToNotesPillsBtn").addEventListener("click", () => renderNotesHome());
+  $("saveProfileBtn").addEventListener("click", () => { userProfile = { name: $("profileName").value.trim(), school: $("profileSchool").value.trim() }; try { localStorage.setItem("arts_master_xi_lang_profile", JSON.stringify(userProfile)); } catch (_) {} toast("✅ Profile saved!"); });
+  function updateDockBadge() {
+    if (!scoreHistory.length) { $("dockScoreLabel").textContent = "Score History"; return; }
+    const e = scoreHistory.reduce((a, b) => a + b.score, 0), t = scoreHistory.reduce((a, b) => a + b.total, 0);
+    $("dockScoreLabel").textContent = `${e}/${t} Score`;
+  }
+  function renderHistoryView() {
+    hideViews(); $("view-history").classList.remove("hidden");
+    const e = scoreHistory.reduce((a, b) => a + b.score, 0), t = scoreHistory.reduce((a, b) => a + b.total, 0);
+    $("statTotalScore").textContent = `${e} / ${t}`; $("statQuizCount").textContent = scoreHistory.length;
+    $("statAccuracy").textContent = t ? `${Math.round((e / t) * 100)}%` : "0%";
+    $("historyList").innerHTML = scoreHistory.length ? scoreHistory.map(h => `<div class="history-item"><div><b>${h.subject} — ${h.topic}</b><br><small class="muted">${h.date}</small></div><b>${h.score}/${h.total}</b></div>`).join("") : `<p class="muted">No quizzes played yet.</p>`;
+  }
+  $("clearHistoryBtn").addEventListener("click", () => { scoreHistory = []; try { localStorage.setItem("arts_master_xi_lang_history", "[]"); } catch (_) {} updateDockBadge(); renderHistoryView(); });
+
+  $("searchInput").addEventListener("input", e => {
+    const v = e.target.value; $("clearSearchBtn").style.display = v ? "flex" : "none";
+    if (v.trim().toLowerCase() === "#admin2026") { e.target.value = ""; $("clearSearchBtn").style.display = "none"; openAdminModal(); return; }
+    if (activeTab === "notes") renderNotesHome(v); else { if (activeTab !== "home") switchTab("home"); renderHomeSubjects(v); }
+  });
+  $("clearSearchBtn").addEventListener("click", () => { $("searchInput").value = ""; $("clearSearchBtn").style.display = "none"; if (activeTab === "notes") renderNotesHome(""); else renderHomeSubjects(""); });
+
+  const dock = $("liquidDock"), pill = $("liquidPill"), dockBtns = Array.from(dock.querySelectorAll(".dock-btn")), tabsOrder = ["home", "notes", "profiles", "history"];
+  let dragging = false, moved = false, sx = 0, lx = 0;
+  dockBtns.forEach(b => b.addEventListener("click", () => { if (!moved) switchTab(b.dataset.tab); }));
+  function dragPos(cx) {
+    const r = dock.getBoundingClientRect(), iw = r.width - 12, pw = iw / 4;
+    let rx = Math.max(0, Math.min(iw - pw, cx - r.left - 6 - pw / 2));
+    const p = rx / pw; pill.style.transform = `translateX(${p * 100}%) scale(1.07)`;
+    const hi = Math.max(0, Math.min(3, Math.round(p)));
+    dockBtns.forEach((b, i) => b.classList.toggle("zoomed", i === hi)); return hi;
+  }
+  dock.addEventListener("pointerdown", e => { dragging = true; moved = false; sx = lx = e.clientX; pill.classList.add("dragging"); });
+  window.addEventListener("pointermove", e => { if (!dragging) return; lx = e.clientX; if (Math.abs(e.clientX - sx) > 6) { moved = true; dragPos(e.clientX); } });
+  function endDrag(cx) { if (!dragging) return; dragging = false; pill.classList.remove("dragging"); dockBtns.forEach(b => b.classList.remove("zoomed")); if (moved) { switchTab(tabsOrder[dragPos(cx)]); setTimeout(() => moved = false, 60); } }
+  window.addEventListener("pointerup", e => endDrag(e.clientX)); window.addEventListener("pointercancel", () => endDrag(lx));
+
+  // APP SETTINGS: saved on this device
+  const settingsDefaults = { sound: true, volume: 35, vibration: true };
+  let appSettings = { ...settingsDefaults };
+  try { appSettings = { ...settingsDefaults, ...JSON.parse(localStorage.getItem("arts_master_xi_settings") || "{}") }; } catch (_) {}
+  const settingsModal = $("settingsModal");
+  function saveAppSettings() { try { localStorage.setItem("arts_master_xi_settings", JSON.stringify(appSettings)); } catch (_) {} }
+  function renderAppSettings() {
+    $("appSoundToggle").checked = !!appSettings.sound;
+    $("appSoundVolume").value = Number(appSettings.volume) || 0;
+    $("appSoundVolumeValue").textContent = `${$("appSoundVolume").value}%`;
+    $("appVibrationToggle").checked = !!appSettings.vibration;
+  }
+  function playAppSettingTone() {
+    if (!appSettings.sound || Number(appSettings.volume) <= 0) return;
+    try { const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+      const ctx = new Ctx(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = 660;
+      gain.gain.setValueAtTime((Number(appSettings.volume) / 100) * 0.045, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.09);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.1);
+      osc.onended = () => ctx.close();
+    } catch (_) {}
+  }
+  function appVibrate(pattern = 12) { if (appSettings.vibration && navigator.vibrate) { try { navigator.vibrate(pattern); } catch (_) {} } }
+  $("openSettingsBtn").addEventListener("click", () => { renderAppSettings(); settingsModal.classList.remove("hidden"); });
+  $("closeSettingsBtn").addEventListener("click", () => settingsModal.classList.add("hidden"));
+  settingsModal.addEventListener("click", e => { if (e.target === settingsModal) settingsModal.classList.add("hidden"); });
+  $("appSoundToggle").addEventListener("change", e => { appSettings.sound = e.target.checked; saveAppSettings(); if (appSettings.sound) playAppSettingTone(); });
+  $("appSoundVolume").addEventListener("input", e => { appSettings.volume = Number(e.target.value); $("appSoundVolumeValue").textContent = `${appSettings.volume}%`; saveAppSettings(); });
+  $("appVibrationToggle").addEventListener("change", e => { appSettings.vibration = e.target.checked; saveAppSettings(); if (appSettings.vibration) appVibrate(18); else if (navigator.vibrate) navigator.vibrate(0); });
+  $("testSettingsBtn").addEventListener("click", () => { playAppSettingTone(); appVibrate([25, 45, 25]); });
+  // Apply the selected feedback to app button taps.
+  document.addEventListener("click", e => { if (e.target.closest("button") && !e.target.closest("#settingsModal")) { playAppSettingTone(); appVibrate(10); } }, true);
+
+  function openShare() { $("shareUrlInput").value = window.location.href.startsWith("http") ? window.location.href : "https://artsmaster11.tiiny.site"; $("shareModal").classList.remove("hidden"); }
+  $("headerShareBtn").addEventListener("click", openShare); $("profileShareBtn").addEventListener("click", openShare); $("closeShareModal").addEventListener("click", () => $("shareModal").classList.add("hidden"));
+  $("copyLinkBtn").addEventListener("click", () => { navigator.clipboard?.writeText($("shareUrlInput").value).catch(() => {}); toast("📋 Link copied!"); });
+  $("whatsappShareBtn").addEventListener("click", () => window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent("ARTS MASTER XI:\n" + $("shareUrlInput").value)}`, "_blank"));
+  $("nativeShareBtn").addEventListener("click", () => { if (navigator.share) navigator.share({ title: "ARTS MASTER XI", url: $("shareUrlInput").value }).catch(() => {}); else toast("Copy link to share"); });
+
+  let taps = 0, tTimer = null;
+  $("secretHeaderTrigger").addEventListener("click", () => { taps++; clearTimeout(tTimer); tTimer = setTimeout(() => taps = 0, 2200); if (taps >= 5) { taps = 0; openAdminModal(); } });
+  function openAdminModal() {
+    $("adminModal").classList.remove("hidden");
+    $("adminLoginView").classList.toggle("hidden", isAdminUnlocked);
+    $("adminDashboardView").classList.toggle("hidden", !isAdminUnlocked);
+    if (isAdminUnlocked) fillAdmin();
+  }
+  $("closeAdminModal").addEventListener("click", () => $("adminModal").classList.add("hidden"));
+  $("adminLoginBtn").addEventListener("click", async () => {
+    const email = $("adminEmailInput").value.trim();
+    const password = $("adminPasswordInput").value;
+    const status = $("adminLoginStatus");
+    if (!email || !password) { status.textContent = "ইমেইল ও পাসওয়ার্ড লিখুন।"; return; }
+    if (!auth) { status.textContent = "Firebase Authentication সংযোগ হয়নি।"; return; }
+    if (ADMIN_UID === "PASTE_ADMIN_UID_HERE") { status.textContent = "Admin UID সেট করা বাকি। আগে Firebase থেকে Admin UID নিতে হবে।"; return; }
+    status.textContent = "সাইন ইন হচ্ছে…";
+    try {
+      const credential = await signInWithEmailAndPassword(auth, email, password);
+      if (credential.user.uid !== ADMIN_UID) {
+        await signOut(auth);
+        status.textContent = "এই অ্যাকাউন্টটি Admin হিসেবে অনুমোদিত নয়।";
+        return;
+      }
+      currentAuthUser = credential.user;
+      isAdminUnlocked = true;
+      $("adminPasswordInput").value = "";
+      $("adminLoginView").classList.add("hidden");
+      $("adminDashboardView").classList.remove("hidden");
+      fillAdmin();
+      toast("Admin sign-in সফল হয়েছে।");
+    } catch (error) {
+      console.error("Admin sign-in failed:", error);
+      status.textContent = "সাইন ইন হয়নি। ইমেইল/পাসওয়ার্ড ও Firebase Authentication সেটিংস পরীক্ষা করুন।";
+    }
+  });
+  $("adminSignOutBtn").addEventListener("click", async () => {
+    try { if (auth) await signOut(auth); } catch (error) { console.error(error); }
+    currentAuthUser = null;
+    isAdminUnlocked = false;
+    if (registrationUnsubscribe) { registrationUnsubscribe(); registrationUnsubscribe = null; }
+    $("adminDashboardView").classList.add("hidden");
+    $("adminLoginView").classList.remove("hidden");
+    $("adminLoginStatus").textContent = "সাইন আউট হয়েছে।";
+    toast("Admin sign-out হয়েছে।");
+  });
+  document.querySelectorAll(".admin-tab").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".admin-tab").forEach(x => x.classList.remove("active")); b.classList.add("active"); ["notes","mcq","subject","registrations","image"].forEach(t => $("atab-"+t).classList.toggle("hidden", t !== b.dataset.atab)); if (b.dataset.atab === "registrations") { startRegistrationListener(); renderRegistrationRequests(); } }));
+
+  $("admClassSelect").addEventListener("change", e => {
+    setClassContext(e.target.value);
+    toast("Admin Panel এখন " + e.target.options[e.target.selectedIndex].text + "-এর জন্য প্রস্তুত।");
+  });
+  window.addEventListener("gurukul-class-changed", e => setClassContext(e.detail?.classKey || currentClassKey, false));
+
+  function startRegistrationListener() {
+    if (!db || !isAdminUnlocked || registrationUnsubscribe) return;
+    try {
+      registrationUnsubscribe = onSnapshot(registrationsCollection(), snap => {
+        registrationRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderRegistrationRequests();
+      }, error => {
+        console.error("Registration listener failed:", error);
+        const el = $("adminRegistrationList"); if (el) el.innerHTML = '<p class="muted">Registration লোড করা যায়নি। Firestore Rules পরীক্ষা করুন।</p>';
+      });
+    } catch (error) { console.error(error); }
+  }
+
+  function renderRegistrationRequests() {
+    const host = $("adminRegistrationList"); if (!host) return;
+    if (!registrationRequests.length) { host.innerHTML = '<div class="history-item"><span>এখনও কোনো Student Registration জমা পড়েনি।</span></div>'; return; }
+    host.innerHTML = registrationRequests.map(r => {
+      const date = r.createdAt ? new Date(r.createdAt).toLocaleString() : "সময় পাওয়া যায়নি";
+      const status = r.status || "New";
+      const safeName = String(r.name || "Student").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
+      const safeClass = String(r.classLabel || r.classKey || "Class not set").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
+      const safeMobile = String(r.mobile || "").replace(/[&<>"']/g, "");
+      const safeEmail = String(r.email || "").replace(/[&<>"']/g, "");
+      return `<div class="history-item" style="display:block;margin-bottom:9px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>${safeName}</b><span class="tag">${status}</span></div><div class="muted" style="margin:5px 0"><b>${safeClass}</b></div><div class="muted" style="font-size:12px">${safeMobile}${safeEmail ? " • " + safeEmail : ""}</div><small class="muted">${date}</small><div style="display:flex;gap:7px;margin-top:9px"><button class="back-btn" data-reg-status="Reviewed" data-reg-id="${r.id}">Mark Reviewed</button><button class="back-btn" data-reg-delete="${r.id}" style="color:#a61b1b">Delete</button></div></div>`;
+    }).join("");
+    host.querySelectorAll("[data-reg-status]").forEach(btn => btn.addEventListener("click", async () => {
+      try { await updateDoc(doc(db, "studentRegistrations", btn.dataset.regId), { status: btn.dataset.regStatus }); toast("Registration Reviewed"); }
+      catch (e) { console.error(e); toast("Status update হয়নি। Firestore Rules পরীক্ষা করুন।"); }
+    }));
+    host.querySelectorAll("[data-reg-delete]").forEach(btn => btn.addEventListener("click", async () => {
+      if (!confirm("এই Registration মুছে ফেলবে?")) return;
+      try { await deleteDoc(doc(db, "studentRegistrations", btn.dataset.regDelete)); toast("Registration deleted"); }
+      catch (e) { console.error(e); toast("Delete হয়নি। Firestore Rules পরীক্ষা করুন।"); }
+    }));
+  }
+
+  function fillAdmin() {
+    startRegistrationListener();
+    renderRegistrationRequests();
+    if ($("admClassSelect")) $("admClassSelect").value = currentClassKey;
+    const opts = appData.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+    $("admNoteSubject").innerHTML = opts; $("admMcqSubject").innerHTML = opts; $("admExistingSubForTopic").innerHTML = opts;
+    const imageSubject = $("admImageSubject");
+    if (imageSubject) { const previous = imageSubject.value; imageSubject.innerHTML = opts; if (appData.subjects.some(s => s.id === previous)) imageSubject.value = previous; }
+    fillMcqTopics(); renderAdmNotes();
+  }
+  function fillMcqTopics() { const sub = appData.subjects.find(s => s.id === $("admMcqSubject").value); $("admMcqTopic").innerHTML = (sub ? sub.topics : []).map(t => `<option value="${t}">${t}</option>`).join(""); }
+  function renderAdmNotes() {
+    const sid = $("admNoteSubject").value, list = appData.notes[sid] || [];
+    $("admExistingNotesList").innerHTML = list.map((n, i) => `<div class="history-item"><span>${n.title}</span><button class="back-btn" data-d="${i}">Delete</button></div>`).join("");
+    $("admExistingNotesList").querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", async () => {
+      appData.notes[sid].splice(Number(b.dataset.d), 1);
+      await publishSharedUpdate("একটি নোটস আপডেট/মুছে ফেলা হয়েছে।");
+      renderAdmNotes();
+      if (activeTab === "notes") switchTab("notes");
+    }));
+  }
+  $("admNoteSubject").addEventListener("change", renderAdmNotes); $("admMcqSubject").addEventListener("change", fillMcqTopics);
+  $("admNoteImage").addEventListener("change", () => {
+    const f = $("admNoteImage").files[0], box = $("admNoteImagePreview");
+    if (!f) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+    if (!f.type.startsWith("image/")) { toast("শুধু ছবি নির্বাচন করুন।"); $("admNoteImage").value = ""; return; }
+    box.classList.remove("hidden"); box.innerHTML = `<img alt="Selected image preview">`; const previewUrl = URL.createObjectURL(f); box.querySelector("img").src = previewUrl;
+  });
+
+  $("admImageOnlyFile").addEventListener("change", () => {
+    const file = $("admImageOnlyFile").files[0], box = $("admImageOnlyPreview");
+    if (!file) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+    if (!file.type.startsWith("image/")) { toast("শুধু ছবি নির্বাচন করুন।"); $("admImageOnlyFile").value = ""; return; }
+    box.classList.remove("hidden"); box.innerHTML = `<img alt="Selected image preview">`;
+    const previewUrl = URL.createObjectURL(file); box.querySelector("img").src = previewUrl;
+  });
+
+  $("admUploadImageOnlyBtn").addEventListener("click", async () => {
+    const sid = $("admImageSubject").value;
+    const subObj = appData.subjects.find(s => s.id === sid);
+    const imageFile = $("admImageOnlyFile").files[0];
+    if (!subObj) return toast("আগে Subject নির্বাচন করুন।");
+    if (!imageFile || !imageFile.type.startsWith("image/")) return toast("একটি ছবি নির্বাচন করুন।");
+    const btn = $("admUploadImageOnlyBtn"); btn.disabled = true; btn.textContent = "Uploading…";
+    try {
+      if (!storage) throw new Error("Firebase Storage initialize হয়নি।");
+      const safeName = imageFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = `notes/${sid}/images/${Date.now()}_${safeName}`;
+      // Upload the original File object directly: no canvas, compression, or resizing.
+      const uploaded = await uploadBytes(storageRef(storage, path), imageFile, { contentType: imageFile.type, customMetadata: { originalName: imageFile.name, uploadType: "subject-image" } });
+      const imageUrl = await getDownloadURL(uploaded.ref);
+      const imageTitle = imageFile.name.replace(/\.[^.]+$/, "") || "ছবি";
+      (appData.notes[sid] = appData.notes[sid] || []).unshift({ title: imageTitle, body: "", imageUrl });
+      await publishSharedUpdate(`${subObj.name} বিষয়ে নতুন ছবি আপলোড হয়েছে।`);
+      $("admImageOnlyFile").value = ""; $("admImageOnlyPreview").classList.add("hidden"); $("admImageOnlyPreview").innerHTML = "";
+      renderAdmNotes();
+      if (activeTab === "notes") switchTab("notes");
+      toast(`✅ ${subObj.name} Notes-এ ছবি যোগ হয়েছে!`);
+    } catch (error) {
+      console.error("Image-only upload failed:", error);
+      toast(error?.code === "storage/unauthorized" ? "Firebase Storage Rules-এ Admin upload অনুমতি দিন।" : "ছবি আপলোড হয়নি। Firebase Storage সেটিংস পরীক্ষা করুন।");
+    } finally { btn.disabled = false; btn.textContent = "Upload Image to Selected Subject"; }
+  });
+
+  $("admAddNoteBtn").addEventListener("click", async () => {
+    const sid = $("admNoteSubject").value;
+    const subObj = appData.subjects.find(s => s.id === sid);
+    const title = $("admNoteTitle").value.trim();
+    const body = $("admNoteBody").value.trim();
+    const imageFile = $("admNoteImage").files[0];
+    if (!title || (!body && !imageFile)) return toast("নোটের Title এবং লেখা অথবা ছবি দিন।");
+    const btn = $("admAddNoteBtn"); btn.disabled = true; btn.textContent = "Uploading…";
+    try {
+      let imageUrl = "";
+      if (imageFile) {
+        if (!storage) throw new Error("Firebase Storage initialize হয়নি।");
+        const safeName = imageFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const path = `notes/${sid}/${Date.now()}_${safeName}`;
+        const uploaded = await uploadBytes(storageRef(storage, path), imageFile, { contentType: imageFile.type, customMetadata: { originalName: imageFile.name } });
+        imageUrl = await getDownloadURL(uploaded.ref);
+      }
+      (appData.notes[sid] = appData.notes[sid] || []).unshift({ title, body, ...(imageUrl ? { imageUrl } : {}) });
+      const alertMsg = `${subObj ? subObj.name : sid} বিষয়ে নতুন নোটস এসেছে: "${title}"`;
+      await publishSharedUpdate(alertMsg);
+      $("admNoteTitle").value = $("admNoteBody").value = ""; $("admNoteImage").value = ""; $("admNoteImagePreview").classList.add("hidden"); $("admNoteImagePreview").innerHTML = "";
+      renderAdmNotes();
+      if (activeTab === "notes") switchTab("notes");
+      toast("✅ সবার কাছে নোটস ও ছবি পাঠানো হয়েছে!");
+    } catch (error) {
+      console.error("Note upload failed:", error);
+      toast(error?.code === "storage/unauthorized" ? "Firebase Storage Rules-এ Admin upload অনুমতি দিন।" : "আপলোড হয়নি। Firebase Storage সেটিংস পরীক্ষা করুন।");
+    } finally { btn.disabled = false; btn.textContent = "Upload Notes (সবাইকে পাঠান)"; }
+  });
+
+  $("admClearSubjectNotesBtn").addEventListener("click", async () => {
+    const sid = $("admNoteSubject").value;
+    const subObj = appData.subjects.find(s => s.id === sid);
+    appData.notes[sid] = [];
+    await publishSharedUpdate(`${subObj ? subObj.name : sid} বিষয়ের পুরোনো নোটস আপডেট করা হয়েছে।`);
+    renderAdmNotes();
+    if (activeTab === "notes") switchTab("notes");
+    toast("🗑️ সবার জন্য নোটস আপডেট হয়েছে!");
+  });
+
+  $("admAddMcqBtn").addEventListener("click", async () => {
+    const sub = appData.subjects.find(s => s.id === $("admMcqSubject").value), topic = $("admMcqTopic").value, q = $("admMcqQ").value.trim();
+    const a = [$("admOpt0").value.trim(),$("admOpt1").value.trim(),$("admOpt2").value.trim(),$("admOpt3").value.trim()];
+    if (!sub || !topic || !q || a.some(x => !x)) return;
+    const k = `${sub.name}|${topic}`;
+    (appData.bank[k] = appData.bank[k] || []).push({ q, a, c: Number($("admMcqCorrect").value), e: $("admMcqExp").value.trim() });
+    await publishSharedUpdate(`${sub.name} (${topic})-এ নতুন কুইজ প্রশ্ন যোগ হয়েছে!`);
+    $("admMcqQ").value = $("admOpt0").value = $("admOpt1").value = $("admOpt2").value = $("admOpt3").value = $("admMcqExp").value = "";
+    toast("✅ সবার জন্য MCQ যোগ হয়েছে!");
+  });
+
+  $("admAddSubBtn").addEventListener("click", async () => {
+    const name = $("admNewSubName").value.trim(); if (!name) return;
+    const id = "s_" + Date.now().toString(36);
+    appData.subjects.push({ id, name, pillLabel: ($("admNewSubPill").value.trim() || name).toUpperCase(), icon: $("admNewSubIcon").value.trim() || "📘", topics: [$("admNewSubTopic").value.trim() || "প্রথম অধ্যায়"] });
+    appData.notes[id] = [];
+    await publishSharedUpdate(`নতুন বিষয় যুক্ত হয়েছে: ${name}`);
+    fillAdmin(); renderHomeSubjects();
+    $("admNewSubName").value = $("admNewSubPill").value = $("admNewSubTopic").value = "";
+    toast("✅ Subject Added!");
+  });
+
+  $("admAddTopicBtn").addEventListener("click", async () => {
+    const sub = appData.subjects.find(s => s.id === $("admExistingSubForTopic").value), t = $("admAddTopicName").value.trim(); if (!sub || !t) return;
+    if (!sub.topics.includes(t)) sub.topics.push(t);
+    await publishSharedUpdate(`${sub.name} বিষয়ে নতুন টপিক যুক্ত হয়েছে: ${t}`);
+    fillAdmin(); $("admAddTopicName").value = "";
+    toast("✅ Topic Added!");
+  });
+
+  updateClassHeader();
+  updateDockBadge();
+  renderHomeSubjects();
+});
+</script>
+</body>
+</html>
